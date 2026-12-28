@@ -343,7 +343,7 @@
       en: "From the classroom to space",
       va: "De l'aula a l'espai",
       fr: "De la classe à l'espace",
-      nl: "Van het klaslokaal naar de ruimte",
+      nl: "Van de klas naar de ruimte",
       de: "Aus der Schule ins All",
       it: "Dall'aula allo spazio",
       pt: "Da sala de aula ao espaço",

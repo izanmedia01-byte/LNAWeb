@@ -28,10 +28,11 @@ Todo está al principio de `css/styles.css`. Cambiar ahí un valor lo cambia en 
 ## Tipografía (Google Fonts)
 
 - **Michroma** (`--display`): titulares `h1`, `h2`, `h3`, nombres y cifras grandes. Es geométrica, ancha y de esquinas redondeadas, igual que las letras del logotipo.
+- **DINish** (en `assets/fonts/`): solo el título de la portada, en mayúsculas, negrita y muy grande. Es la versión libre de la D-DIN, la letra de estilo SpaceX.
 - **Saira** (`--font`): texto corrido, botones y menú. Limpia y muy legible.
 - **B612 Mono** (`--mono`): datos, fechas y lecturas. La encargó Airbus para las pantallas de cabina.
 
-Reglas: titulares en minúscula normal, nunca todo en mayúsculas. Michroma solo tiene un grosor: no usar negrita con ella ni ponerla en párrafos. La monoespaciada solo para datos de verdad (cifras, fechas, coordenadas).
+Reglas: titulares en minúscula normal; solo el título de la portada va en mayúsculas. Michroma solo tiene un grosor: no usar negrita con ella ni ponerla en párrafos. La monoespaciada solo para datos de verdad (cifras, fechas, coordenadas).
 
 El nombre del colaborador se escribe siempre **TEIDESAT**, todo en mayúsculas.
 
