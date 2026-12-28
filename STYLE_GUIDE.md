@@ -122,7 +122,7 @@ js/i18n.js            TODOS los textos, en los 10 idiomas
 js/main.js            interacción
 js/intro.js           animación de entrada de Inicio
 js/space-scene.js     escenas 3D
-assets/img/           logotipo, imagen para redes, galeria/ y equipo/
+assets/img/           logotipo, imagen para redes, galeria/, equipo/ y colaboradores/
 assets/textures/      texturas de la Tierra
 assets/video/         vídeos propios
 ```
