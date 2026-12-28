@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.home.title">LNA Space · Proyecto Argos</title>
+  <meta name="description" content="Equipo de estudiantes del Grau de Castelló que desarrolla Argos, un módulo experimental que mide luz y temperatura para operar en el espacio." data-i18n-attr="content:meta.home.desc">
+  <link rel="canonical" href="https://www.lnaspace.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LNA Space">
+  <meta property="og:title" content="LNA Space · Proyecto Argos">
+  <meta property="og:description" content="Equipo de estudiantes del Grau de Castelló que desarrolla Argos, un módulo experimental que mide luz y temperatura para operar en el espacio.">
+  <meta property="og:url" content="https://www.lnaspace.com/">
+  <meta property="og:image" content="https://www.lnaspace.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#03060b">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&amp;family=Saira:wdth,wght@100..125,200..600&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/space-scene.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="nav.skip">Saltar al contenido</a>
+
+  <!-- Fondo 3D. Si no hay WebGL se ve el fondo estático de styles.css -->
+  <div class="space" data-scene="earth" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <nav class="nav__bar glass" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+        <a class="logo" href="index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
+        <div class="nav__links" id="menu">
+          <a href="index.html" aria-current="page" data-i18n="nav.home">Inicio</a>
+          <a href="argos.html" data-i18n="nav.argos">Argos</a>
+          <a href="mision.html" data-i18n="nav.mision">Misión</a>
+          <a href="galeria.html" data-i18n="nav.galeria">Galería</a>
+          <a href="contacto.html" data-i18n="nav.contacto">Contacto</a>
+        </div>
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.lang">
+          <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" data-lang="va" aria-pressed="false" title="Valencià">VA</button>
+        </div>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir o cerrar el menú" data-i18n-attr="aria-label:nav.menu"><i></i><i></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero__main enter">
+          <h1 class="hero-title" data-i18n="home.title">Medimos lo que el Sol le hace a un satélite</h1>
+          <p class="lede" data-i18n="home.lede">Somos un equipo de estudiantes del Grau de Castelló. Construimos Argos, un módulo que registra luz y temperatura para entender cómo se calienta y se enfría un objeto en órbita.</p>
+          <div class="actions">
+            <a class="btn btn--main" href="argos.html"><span data-i18n="home.cta1">Conoce Argos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+            <a class="btn glass" href="contacto.html?tema=colaboracion" data-i18n="home.cta2">Colabora con nosotros</a>
+          </div>
+        </div>
+        <p class="hero__foot data"><span><span data-i18n="home.sun">Ahora el Sol cae en vertical sobre</span> <b id="subsolar"></b></span></p>
+      </div>
+    </section>
+
+    <!-- SIMULADOR DE UNA ÓRBITA (js/main.js) -->
+    <section class="section">
+      <div class="wrap">
+        <div class="head" data-reveal>
+          <h2 class="h1" data-i18n="sim.title">En una órbita, el día dura una hora</h2>
+          <p class="lede" data-i18n="sim.lede">Un satélite en órbita baja pasa del Sol a la sombra de la Tierra unas quince veces al día. Cada vez se calienta y se enfría. Mueve el satélite y prueba distintos acabados.</p>
+        </div>
+        <div class="sim glass glass--deep" id="sim" data-reveal>
+          <div class="sim__orbit">
+            <svg id="sim-orbit" viewBox="0 0 400 320" aria-hidden="true">
+              <defs>
+                <linearGradient id="g-sol" gradientUnits="userSpaceOnUse" x2="122"><stop offset="0" stop-color="#ffb650" stop-opacity="0"/><stop offset="1" stop-color="#ffb650"/></linearGradient>
+                <radialGradient id="g-tierra" cx=".08" cy=".5" r=".95"><stop offset="0" stop-color="#6fb6ff"/><stop offset=".3" stop-color="#1f5a9e"/><stop offset=".52" stop-color="#0b2341"/><stop offset=".7" stop-color="#050d19"/></radialGradient>
+                <linearGradient id="g-sombra"><stop offset="0" stop-color="#010306" stop-opacity=".95"/><stop offset="1" stop-color="#010306" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g fill="url(#g-sol)"><path d="M0 34h122v1.5H0zM0 76h88v1.5H0zM0 118h68v1.5H0zM0 160h62v1.5H0zM0 202h68v1.5H0zM0 244h88v1.5H0zM0 286h122v1.5H0z"/></g>
+              <path d="M200 23h200v274H200z" fill="url(#g-sombra)"/>
+              <circle cx="200" cy="160" r="137" fill="url(#g-tierra)"/>
+              <circle cx="200" cy="160" r="148" fill="none" stroke="#fff" stroke-opacity=".4" stroke-dasharray="2 5"/>
+              <g id="sim-sat" transform="translate(65 100)"><circle r="17" fill="currentColor" fill-opacity=".2"/><circle r="7" fill="currentColor"/><circle r="3" fill="#fff"/></g>
+            </svg>
+            <div>
+              <p class="data" id="sim-state"></p>
+              <input class="scrub" id="sim-range" type="range" min="0" max="1000" value="120" aria-label="Minuto de la órbita" data-i18n-attr="aria-label:sim.scrub">
+            </div>
+          </div>
+          <div class="sim__data">
+            <dl class="sim__read">
+              <div><dt data-i18n="sim.light">Luz solar</dt><dd class="is-sun" id="sim-light">1361 W/m²</dd></div>
+              <div><dt data-i18n="sim.temp">Temperatura</dt><dd class="is-cold" id="sim-temp">– °C</dd></div>
+            </dl>
+            <div class="sim__chart">
+              <svg viewBox="0 0 640 285" aria-hidden="true">
+                <path d="M232 14H452V262H232z" fill="#010306" fill-opacity=".55"/>
+                <path d="M52 22H232V46H52zM452 22H632V46H452z" fill="#ffb650"/>
+                <path d="M232 46H452" stroke="#ffb650" stroke-opacity=".5"/>
+                <g stroke="#c8defa" stroke-opacity=".13"><path d="M52 90H632M52 172H632M52 254H632"/></g>
+                <text x="42" y="94" text-anchor="end">100°</text><text x="42" y="176" text-anchor="end">0°</text><text x="42" y="258" text-anchor="end">−100°</text>
+                <text x="52" y="282">0 min</text><text x="632" y="282" text-anchor="end">95 min</text>
+                <path id="sim-line" fill="none" stroke="#6cd6ff" stroke-width="2.5" stroke-linejoin="round"/>
+                <line id="sim-head" y1="14" y2="262" stroke="#fff" stroke-opacity=".6"/>
+                <circle id="sim-pt" r="6" fill="#fff" stroke="#6cd6ff" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="sim__mat" role="group" aria-label="Acabado" data-i18n-attr="aria-label:sim.finish">
+              <span data-i18n="sim.finish">Acabado</span>
+              <button class="chip" type="button" data-mat="black" aria-pressed="true" data-i18n="sim.black">Pintura negra</button>
+              <button class="chip" type="button" data-mat="white" aria-pressed="false" data-i18n="sim.white">Pintura blanca</button>
+              <button class="chip" type="button" data-mat="alu" aria-pressed="false" data-i18n="sim.alu">Aluminio pulido</button>
+            </div>
+          </div>
+        </div>
+        <p class="sim__note muted" data-i18n="sim.note">Simulación simplificada de una placa de aluminio de 2 mm, solo para ilustrar la idea. No son datos de Argos: medir la realidad es justo su trabajo.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split split--wide">
+        <div class="render" data-reveal>
+          <!-- IMAGEN: modelo 3D de Argos. Para usar una foto real recortada, reemplaza assets/img/argos-render.webp (1600 × 1200 px, fondo transparente) -->
+          <img src="assets/img/argos-render.webp" width="1600" height="1200" loading="lazy" alt="Modelo 3D del módulo Argos: caja de aluminio con esquinas azules, placas electrónicas y una sonda que sale del lateral" data-i18n-attr="alt:sum.alt">
+        </div>
+        <div class="stack" data-reveal style="--d:.1s">
+          <h2 class="h1" data-i18n="sum.title">Argos registra las dos cosas a la vez</h2>
+          <p class="copy" data-i18n="sum.p1">Es un módulo experimental basado en Arduino. Anota de forma autónoma cuánta luz recibe y a qué temperatura está, y guarda cada lectura en su propia memoria.</p>
+          <p class="copy" data-i18n="sum.p2">Es compacto y modular: se integra dentro de un satélite, que le da energía y estabilidad. La versión 2.0 está diseñada para ser compatible con el satélite OBA Faraday.</p>
+          <p><a class="link" href="argos.html" data-i18n="sum.link">Mira Argos por dentro</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="head" data-reveal><h2 class="h1" data-i18n="met.title">Lo que ya hemos comprobado</h2></div>
+        <div class="metrics">
+          <div class="metric metric--big glass glass--deep" data-reveal>
+            <p class="metric__n"><span data-count="250">250</span><small>°C</small></p>
+            <div class="thermo" aria-hidden="true"><i></i></div>
+            <p class="lede" data-i18n="met.temp">Picos superiores a 250 °C registrados por el sistema de medición de Argos 2.0.</p>
+          </div>
+          <div class="metric metric--row glass glass--deep" data-reveal style="--d:.08s">
+            <p class="metric__n"><span data-count="24">24</span><small>h</small></p><p data-i18n="met.hours">Más de 24 horas seguidas registrando datos sin intervención.</p>
+          </div>
+          <div class="metric metric--row glass glass--deep" data-reveal style="--d:.16s">
+            <p class="metric__n"><span data-count="2">2</span></p><p data-i18n="met.awards">Segundos premios: Water Rockets 2025 y Vilaciència TEC 2026.</p>
+          </div>
+          <div class="metric metric--row glass glass--deep" data-reveal style="--d:.24s">
+            <p class="metric__n"><span data-count="55">55</span></p><p data-i18n="met.projects">Proyectos de cinco países seleccionados en Vilaciència, Argos entre ellos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="head" data-reveal><h2 class="h1" data-i18n="log.title">Últimos avances</h2></div>
+        <ol class="log">
+          <li data-reveal><p class="data" data-i18n="log.1.d">Septiembre 2026</p><h3 class="h2" data-i18n="log.1.t">Un nuevo prototipo en marcha</h3><p data-i18n="log.1.p">Trabajamos en la siguiente versión de Argos y en colaboraciones con empresas del sector.</p></li>
+          <li data-reveal><p class="data" data-i18n="log.2.d">Mayo 2026</p><h3 class="h2" data-i18n="log.2.t">Argos viaja a Bilbao</h3><p data-i18n="log.2.p">Presentamos el proyecto al aire libre en Elhuyar Zientzia Azoka.</p></li>
+          <li data-reveal><p class="data" data-i18n="log.3.d">Abril 2026</p><h3 class="h2" data-i18n="log.3.t">Segundo premio en Vilaciència</h3><p data-i18n="log.3.p">Un prototipo a escala real, funcionando en directo, nos dio el premio en la categoría TEC.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="head" data-reveal><h2 class="h1" data-i18n="routes.title">Sigue explorando</h2></div>
+        <div class="routes">
+          <a class="route glass glass--deep" href="argos.html" data-reveal><h3 class="h2" data-i18n="routes.argos.t">Proyecto Argos</h3><p data-i18n="routes.argos.p">El módulo pieza a pieza, las fases y la línea temporal.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="route glass glass--deep" href="mision.html" data-reveal style="--d:.08s"><h3 class="h2" data-i18n="routes.mision.t">Misión y equipo</h3><p data-i18n="routes.mision.p">De dónde venimos, qué buscamos y quiénes somos.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="route glass glass--deep" href="galeria.html" data-reveal style="--d:.16s"><h3 class="h2" data-i18n="routes.galeria.t">Galería</h3><p data-i18n="routes.galeria.p">Prototipos, ensayos, ferias y cohetes.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="head" data-reveal><h2 class="h1" data-i18n="partners.title">Con el apoyo de</h2></div>
+        <!-- LOGOS: para poner un logotipo, sustituye el <strong> por <img src="assets/img/logo-empresa.svg" alt="Nombre" height="40"> -->
+        <ul class="partners" data-reveal>
+          <li><strong><a class="link" href="https://oba.space/" rel="noopener">Orbital Boost Aerospace</a></strong><span class="muted" data-i18n="partners.collab">Colaborador</span></li>
+          <li><strong>TeideSat</strong><span class="muted" data-i18n="partners.collab">Colaborador</span></li>
+          <li><strong>AC Officce S.L.</strong><span class="muted" data-i18n="partners.sponsor">Patrocinador</span></li>
+          <li><strong><a class="link" href="https://portal.edu.gva.es/iesmiquelperisisegarra/es/pagina-principal-es/" rel="noopener">IES Miquel Peris i Segarra</a></strong><span class="muted" data-i18n="partners.school">Nuestro instituto</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="cta glass" data-reveal>
+          <h2 class="h1" data-i18n="cta.title">Ayúdanos a llevar Argos al espacio</h2>
+          <p class="lede" data-i18n="cta.text">Buscamos empresas, centros y personas que quieran aportar componentes, ensayos, financiación o experiencia.</p>
+          <div class="actions">
+            <a class="btn btn--main" href="contacto.html?tema=patrocinio"><span data-i18n="cta.sponsor">Quiero patrocinar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+            <a class="btn" href="contacto.html?tema=general" data-i18n="cta.mail">Hacer una pregunta</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__top">
+        <div>
+          <a class="logo" href="index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
+          <p data-i18n="foot.text">Un equipo de estudiantes del Grau de Castelló que construye un experimento para el espacio.</p>
+        </div>
+        <div class="foot__cols">
+          <nav aria-label="Páginas" data-i18n-attr="aria-label:foot.pages">
+            <a href="index.html" data-i18n="nav.home">Inicio</a>
+            <a href="argos.html" data-i18n="nav.argos">Argos</a>
+            <a href="mision.html" data-i18n="nav.mision">Misión</a>
+            <a href="galeria.html" data-i18n="nav.galeria">Galería</a>
+            <a href="contacto.html" data-i18n="nav.contacto">Contacto</a>
+          </nav>
+          <nav aria-label="Redes" data-i18n-attr="aria-label:foot.social">
+            <a href="https://www.instagram.com/lna_space/" rel="noopener">Instagram</a>
+            <a href="https://youtube.com/@lnaspace" rel="noopener">YouTube</a>
+            <a href="https://www.tiktok.com/@lna.space" rel="noopener">TikTok</a>
+            <a href="mailto:lna.space.official@gmail.com" data-i18n="con.mail">Correo</a>
+          </nav>
+        </div>
+      </div>
+      <div class="foot__end data">
+        <span>© 2026 LNA Space</span>
+        <span data-i18n="foot.credit">Imágenes de la Tierra: NASA</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="lap glass" type="button" aria-label="Volver arriba" data-i18n-attr="aria-label:nav.top">
+    <svg viewBox="0 0 54 54" aria-hidden="true">
+      <circle class="planet" cx="27" cy="27" r="8"/>
+      <circle class="track" cx="27" cy="27" r="21"/>
+      <circle class="arc" cx="27" cy="27" r="21" pathLength="100" transform="rotate(-90 27 27)"/>
+      <circle class="sat" cx="27" cy="6" r="3.2"/>
+    </svg>
+  </button>
+</body>
+</html>

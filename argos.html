@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.argos.title">Proyecto Argos · LNA Space</title>
+  <meta name="description" content="Cómo funciona Argos: estructura, electrónica, sensores, telemetría y comunicaciones, fases del proyecto y línea temporal." data-i18n-attr="content:meta.argos.desc">
+  <link rel="canonical" href="https://www.lnaspace.com/argos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LNA Space">
+  <meta property="og:title" content="Proyecto Argos · LNA Space">
+  <meta property="og:description" content="Cómo funciona Argos: estructura, electrónica, sensores, telemetría y comunicaciones, fases del proyecto y línea temporal.">
+  <meta property="og:url" content="https://www.lnaspace.com/argos.html">
+  <meta property="og:image" content="https://www.lnaspace.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#03060b">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&amp;family=Saira:wdth,wght@100..125,200..600&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/space-scene.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="nav.skip">Saltar al contenido</a>
+
+  <!-- Fondo 3D. Si no hay WebGL se ve el fondo estático de styles.css -->
+  <div class="space" data-scene="module" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <nav class="nav__bar glass" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+        <a class="logo" href="index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
+        <div class="nav__links" id="menu">
+          <a href="index.html" data-i18n="nav.home">Inicio</a>
+          <a href="argos.html" aria-current="page" data-i18n="nav.argos">Argos</a>
+          <a href="mision.html" data-i18n="nav.mision">Misión</a>
+          <a href="galeria.html" data-i18n="nav.galeria">Galería</a>
+          <a href="contacto.html" data-i18n="nav.contacto">Contacto</a>
+        </div>
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.lang">
+          <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" data-lang="va" aria-pressed="false" title="Valencià">VA</button>
+        </div>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir o cerrar el menú" data-i18n-attr="aria-label:nav.menu"><i></i><i></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--top" data-part="hero">
+      <div class="wrap">
+        <div class="hero__main enter" style="max-width:38rem">
+          <h1 class="hero-title" style="font-size:var(--t-1)" data-i18n="argos.title">Un termómetro y un ojo para el espacio</h1>
+          <p class="lede" data-i18n="argos.lede">Argos mide la relación entre la luz solar que recibe un objeto en órbita y los cambios de temperatura que sufre. Baja para abrirlo pieza a pieza.</p>
+          <p class="muted only-static" data-i18n="argos.fallback">Tu dispositivo no puede mostrar el modelo 3D, pero toda la información está aquí debajo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBSISTEMAS: al llegar a cada bloque, el modelo 3D resalta la pieza indicada en data-part -->
+    <section class="part" data-part="structure">
+      <div class="wrap">
+        <div class="part__card glass glass--deep" data-reveal>
+          <h2 class="h1" data-i18n="part.1.t">Estructura</h2>
+          <p data-i18n="part.1.p">Una caja de aluminio recubierta de capas aislantes protege la electrónica de las condiciones extremas del espacio.</p>
+          <ul>
+            <li data-i18n="part.1.a"><b>Ligera y compacta.</b> Pensada para ocupar poco dentro de un satélite.</li>
+            <li data-i18n="part.1.b"><b>Probada en 3D.</b> Las primeras maquetas impresas sirvieron para verificar medidas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="part" data-part="electronics">
+      <div class="wrap">
+        <div class="part__card glass glass--deep" data-reveal>
+          <h2 class="h1" data-i18n="part.2.t">Electrónica</h2>
+          <p data-i18n="part.2.p">El cerebro de Argos está basado en Arduino. Lee los sensores, ordena los datos y funciona sin que nadie lo maneje.</p>
+          <ul>
+            <li data-i18n="part.2.a"><b>Rediseñada en Argos 2.0.</b> Más potente y más resistente que la primera versión.</li>
+            <li data-i18n="part.2.b"><b>Validada en abril de 2026.</b> Primero cada componente, después el conjunto.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="part" data-part="sensors">
+      <div class="wrap">
+        <div class="part__card glass glass--deep" data-reveal>
+          <h2 class="h1" data-i18n="part.3.t">Sensores</h2>
+          <p data-i18n="part.3.p">Argos observa dos variables al mismo tiempo: la intensidad de la luz y la temperatura. Lo interesante es cómo una arrastra a la otra.</p>
+          <ul>
+            <li data-i18n="part.3.a"><b>Luz.</b> Cuánta energía solar llega al objeto.</li>
+            <li data-i18n="part.3.b"><b>Temperatura.</b> Con picos registrados por encima de 250 °C.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="part" data-part="telemetry">
+      <div class="wrap">
+        <div class="part__card glass glass--deep" data-reveal>
+          <h2 class="h1" data-i18n="part.4.t">Telemetría</h2>
+          <p data-i18n="part.4.p">Cada lectura se guarda en un módulo de almacenamiento a bordo. Al recuperarlo en tierra, analizamos los datos en busca de patrones.</p>
+          <ul>
+            <li data-i18n="part.4.a"><b>Más de 24 horas seguidas.</b> Así fue el primer ensayo completo, en enero de 2025.</li>
+            <li data-i18n="part.4.b"><b>Software propio.</b> Una herramienta web hecha por el equipo para leer los datos de Argos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="part" data-part="comms">
+      <div class="wrap">
+        <div class="part__card glass glass--deep" data-reveal>
+          <h2 class="h1" data-i18n="part.5.t">Comunicaciones</h2>
+          <p data-i18n="part.5.p">Argos no vuela solo: va dentro de un satélite que le da energía y estabilidad. Un sistema interno conecta las partes del experimento.</p>
+          <ul>
+            <li data-i18n="part.5.a"><b>Enlace interno.</b> Probado durante el verano de 2025.</li>
+            <li data-i18n="part.5.b"><b>Compatible con OBA Faraday.</b> Es el satélite para el que se adaptó Argos 2.0.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-part="away">
+      <div class="wrap split" data-reveal>
+        <h2 class="h1" data-i18n="why.title">Para qué sirve saberlo</h2>
+        <div>
+          <p class="copy lede" data-i18n="why.p1">En el espacio no hay aire que reparta el calor. Lo que mira al Sol se calienta y lo que queda en sombra se enfría, y ese cambio se repite en cada órbita.</p>
+          <p class="copy lede" data-i18n="why.p2">Relacionar la luz recibida con la temperatura alcanzada ayuda a encontrar patrones útiles para futuras aplicaciones y misiones.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="head" data-reveal><h2 class="h1" data-i18n="ph.title">Del cable suelto al satélite</h2></div>
+        <ol class="phases">
+          <li data-reveal><h3 class="h2" data-i18n="ph.1.t">Primer prototipo</h3><p data-i18n="ph.1.p">Maquetas impresas, componentes probados uno a uno y un ensayo de más de 24 horas.</p><p class="data" data-i18n="ph.done">Completada</p></li>
+          <li data-reveal><h3 class="h2" data-i18n="ph.2.t">Argos 2.0</h3><p data-i18n="ph.2.p">Rediseño completo de la electrónica, validación del conjunto y mediciones a alta temperatura.</p><p class="data" data-i18n="ph.done">Completada</p></li>
+          <li class="now" data-reveal><h3 class="h2" data-i18n="ph.3.t">Nuevo prototipo</h3><p data-i18n="ph.3.p">Incorporamos lo aprendido en las ferias y en las conversaciones con empresas.</p><p class="data" data-i18n="ph.now">En curso</p></li>
+          <li data-reveal><h3 class="h2" data-i18n="ph.4.t">Integración en satélite</h3><p data-i18n="ph.4.p">La meta: que Argos tome datos en el entorno para el que fue creado.</p><p class="data" data-i18n="ph.goal">Objetivo</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="head" data-reveal><h2 class="h1" data-i18n="tl.title">Cómo hemos llegado hasta aquí</h2></div>
+        <div class="tl glass glass--deep" data-reveal>
+          <div class="tl__rail" role="tablist" aria-label="Línea temporal del proyecto" data-i18n-attr="aria-label:tl.label">
+            <button type="button" role="tab" id="tab-1" aria-controls="hito-1" aria-selected="false" data-i18n="tl.1.d">Navidad 2024</button>
+            <button type="button" role="tab" id="tab-2" aria-controls="hito-2" aria-selected="false" data-i18n="tl.2.d">Enero 2025</button>
+            <button type="button" role="tab" id="tab-3" aria-controls="hito-3" aria-selected="false" data-i18n="tl.3.d">Mayo 2025</button>
+            <button type="button" role="tab" id="tab-4" aria-controls="hito-4" aria-selected="false" data-i18n="tl.4.d">Verano 2025</button>
+            <button type="button" role="tab" id="tab-5" aria-controls="hito-5" aria-selected="false" data-i18n="tl.5.d">Febrero 2026</button>
+            <button type="button" role="tab" id="tab-6" aria-controls="hito-6" aria-selected="false" data-i18n="tl.6.d">Abril 2026</button>
+            <button type="button" role="tab" id="tab-7" aria-controls="hito-7" aria-selected="false" data-i18n="tl.7.d">23–25 abril 2026</button>
+            <button type="button" role="tab" id="tab-8" aria-controls="hito-8" aria-selected="false" data-i18n="tl.8.d">Mayo 2026</button>
+            <button type="button" role="tab" id="tab-9" aria-controls="hito-9" aria-selected="true" data-i18n="tl.9.d">Septiembre 2026</button>
+          </div>
+          <div class="tl__panels">
+            <div class="tl__panel" role="tabpanel" id="hito-1" aria-labelledby="tab-1"><h3 class="h1" data-i18n="tl.1.t">Las primeras piezas</h3><p class="lede" data-i18n="tl.1.p">Imprimimos en 3D las primeras maquetas y probamos cada componente por separado. Al juntarlos, no todo funcionó.</p></div>
+            <div class="tl__panel" role="tabpanel" id="hito-2" aria-labelledby="tab-2"><h3 class="h1" data-i18n="tl.2.t">24 horas sin parar</h3><p class="lede" data-i18n="tl.2.p">Corregidos los fallos de código, Argos registró y guardó datos de temperatura durante más de un día entero en casa de un miembro del equipo.</p></div>
+            <div class="tl__panel" role="tabpanel" id="hito-3" aria-labelledby="tab-3"><h3 class="h1" data-i18n="tl.3.t">Segundo premio en Water Rockets</h3><p class="lede" data-i18n="tl.3.p">Parte del equipo compitió con cohetes de agua en la Universitat Jaume I. Después empezaron las primeras colaboraciones con empresas del sector espacial.</p></div>
+            <div class="tl__panel" role="tabpanel" id="hito-4" aria-labelledby="tab-4"><h3 class="h1" data-i18n="tl.4.t">Volver a empezar, mejor</h3><p class="lede" data-i18n="tl.4.p">El departamento de electrónica inició un rediseño completo de Argos y probó su sistema de comunicación interno.</p></div>
+            <div class="tl__panel" role="tabpanel" id="hito-5" aria-labelledby="tab-5"><h3 class="h1" data-i18n="tl.5.t">Presentamos Argos 2.0</h3><p class="lede" data-i18n="tl.5.p">Más potente, más resistente y compatible con el satélite OBA Faraday. Lo presentamos ante el claustro del instituto.</p></div>
+            <div class="tl__panel" role="tabpanel" id="hito-6" aria-labelledby="tab-6"><h3 class="h1" data-i18n="tl.6.t">Por encima de 250 °C</h3><p class="lede" data-i18n="tl.6.p">Tras semanas de pruebas validamos toda la electrónica. El sistema de medición registró picos superiores a 250 °C.</p></div>
+            <div class="tl__panel" role="tabpanel" id="hito-7" aria-labelledby="tab-7"><h3 class="h1" data-i18n="tl.7.t">Premio en Vilaciència</h3><p class="lede" data-i18n="tl.7.p">En Vila-real, entre 55 proyectos y más de 140 estudiantes de cinco países, Argos ganó el segundo premio de la categoría TEC.</p></div>
+            <div class="tl__panel" role="tabpanel" id="hito-8" aria-labelledby="tab-8"><h3 class="h1" data-i18n="tl.8.t">Zientzia Azoka, Bilbao</h3><p class="lede" data-i18n="tl.8.p">El premio nos llevó a la feria de Elhuyar, al aire libre. Volvimos con muchas ideas para mejorar el proyecto.</p></div>
+            <div class="tl__panel is-on" role="tabpanel" id="hito-9" aria-labelledby="tab-9"><h3 class="h1" data-i18n="tl.9.t">El siguiente Argos</h3><p class="lede" data-i18n="tl.9.p">Un nuevo prototipo está en desarrollo mientras concretamos las próximas aventuras.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="cta glass glass--deep" data-reveal>
+          <h2 class="h1" data-i18n="cta.title">Ayúdanos a llevar Argos al espacio</h2>
+          <p class="lede" data-i18n="cta.text">Buscamos empresas, centros y personas que quieran aportar componentes, ensayos, financiación o experiencia.</p>
+          <div class="actions"><a class="btn btn--main" href="contacto.html?tema=patrocinio"><span data-i18n="cta.sponsor">Quiero patrocinar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__top">
+        <div>
+          <a class="logo" href="index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
+          <p data-i18n="foot.text">Un equipo de estudiantes del Grau de Castelló que construye un experimento para el espacio.</p>
+        </div>
+        <div class="foot__cols">
+          <nav aria-label="Páginas" data-i18n-attr="aria-label:foot.pages">
+            <a href="index.html" data-i18n="nav.home">Inicio</a>
+            <a href="argos.html" data-i18n="nav.argos">Argos</a>
+            <a href="mision.html" data-i18n="nav.mision">Misión</a>
+            <a href="galeria.html" data-i18n="nav.galeria">Galería</a>
+            <a href="contacto.html" data-i18n="nav.contacto">Contacto</a>
+          </nav>
+          <nav aria-label="Redes" data-i18n-attr="aria-label:foot.social">
+            <a href="https://www.instagram.com/lna_space/" rel="noopener">Instagram</a>
+            <a href="https://youtube.com/@lnaspace" rel="noopener">YouTube</a>
+            <a href="https://www.tiktok.com/@lna.space" rel="noopener">TikTok</a>
+            <a href="mailto:lna.space.official@gmail.com" data-i18n="con.mail">Correo</a>
+          </nav>
+        </div>
+      </div>
+      <div class="foot__end data">
+        <span>© 2026 LNA Space</span>
+        <span data-i18n="foot.credit">Imágenes de la Tierra: NASA</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="lap glass" type="button" aria-label="Volver arriba" data-i18n-attr="aria-label:nav.top">
+    <svg viewBox="0 0 54 54" aria-hidden="true">
+      <circle class="planet" cx="27" cy="27" r="8"/>
+      <circle class="track" cx="27" cy="27" r="21"/>
+      <circle class="arc" cx="27" cy="27" r="21" pathLength="100" transform="rotate(-90 27 27)"/>
+      <circle class="sat" cx="27" cy="6" r="3.2"/>
+    </svg>
+  </button>
+</body>
+</html>

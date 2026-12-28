@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- La página 404 puede mostrarse desde cualquier dirección: esto fija la carpeta raíz para que carguen los estilos. -->
+  <base href="/">
+  <script>if (/github\.io$/.test(location.hostname)) document.querySelector("base").href = "/" + location.pathname.split("/")[1] + "/";</script>
+  <meta name="robots" content="noindex">
+  <title data-i18n="meta.404.title">Página no encontrada · LNA Space</title>
+  <meta name="description" content="La página que buscas no existe o ha cambiado de sitio. Error 404.">
+  <meta name="theme-color" content="#03060b">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&amp;family=Saira:wdth,wght@100..125,200..600&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/space-scene.js" defer></script>
+</head>
+<body>
+
+  <!-- Fondo 3D. Si no hay WebGL se ve el fondo estático de styles.css -->
+  <div class="space" data-scene="lost" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <nav class="nav__bar glass" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+        <a class="logo" href="index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
+        <div class="nav__links" id="menu">
+          <a href="index.html" data-i18n="nav.home">Inicio</a>
+          <a href="argos.html" data-i18n="nav.argos">Argos</a>
+          <a href="mision.html" data-i18n="nav.mision">Misión</a>
+          <a href="galeria.html" data-i18n="nav.galeria">Galería</a>
+          <a href="contacto.html" data-i18n="nav.contacto">Contacto</a>
+        </div>
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.lang">
+          <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" data-lang="va" aria-pressed="false" title="Valencià">VA</button>
+        </div>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir o cerrar el menú" data-i18n-attr="aria-label:nav.menu"><i></i><i></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="lost">
+      <div class="wrap">
+        <div class="stack enter">
+          <h1 class="hero-title" data-i18n="404.title">Aquí no hay señal</h1>
+          <p class="lede" data-i18n="404.text">La página que buscas no existe o ha cambiado de sitio. Error 404.</p>
+          <p><a class="btn btn--main" href="index.html"><span data-i18n="404.back">Volver a la órbita principal</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__top">
+        <div>
+          <a class="logo" href="index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
+          <p data-i18n="foot.text">Un equipo de estudiantes del Grau de Castelló que construye un experimento para el espacio.</p>
+        </div>
+        <div class="foot__cols">
+          <nav aria-label="Páginas" data-i18n-attr="aria-label:foot.pages">
+            <a href="index.html" data-i18n="nav.home">Inicio</a>
+            <a href="argos.html" data-i18n="nav.argos">Argos</a>
+            <a href="mision.html" data-i18n="nav.mision">Misión</a>
+            <a href="galeria.html" data-i18n="nav.galeria">Galería</a>
+            <a href="contacto.html" data-i18n="nav.contacto">Contacto</a>
+          </nav>
+          <nav aria-label="Redes" data-i18n-attr="aria-label:foot.social">
+            <a href="https://www.instagram.com/lna_space/" rel="noopener">Instagram</a>
+            <a href="https://youtube.com/@lnaspace" rel="noopener">YouTube</a>
+            <a href="https://www.tiktok.com/@lna.space" rel="noopener">TikTok</a>
+            <a href="mailto:lna.space.official@gmail.com" data-i18n="con.mail">Correo</a>
+          </nav>
+        </div>
+      </div>
+      <div class="foot__end data">
+        <span>© 2026 LNA Space</span>
+        <span data-i18n="foot.credit">Imágenes de la Tierra: NASA</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="lap glass" type="button" aria-label="Volver arriba" data-i18n-attr="aria-label:nav.top">
+    <svg viewBox="0 0 54 54" aria-hidden="true">
+      <circle class="planet" cx="27" cy="27" r="8"/>
+      <circle class="track" cx="27" cy="27" r="21"/>
+      <circle class="arc" cx="27" cy="27" r="21" pathLength="100" transform="rotate(-90 27 27)"/>
+      <circle class="sat" cx="27" cy="6" r="3.2"/>
+    </svg>
+  </button>
+</body>
+</html>
