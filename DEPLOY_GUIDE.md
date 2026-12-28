@@ -10,7 +10,7 @@ Tiempo de trabajo: unos 15 minutos. Después, el dominio puede tardar desde minu
 
 La web antigua sigue visible hasta que hagas el paso 3, así que puedes ir con calma.
 
-**Dirección provisional:** con los pasos 1 y 2 (dejando vacío **Custom domain**) la web se ve en <https://izanmedia01-byte.github.io/LNAWeb/>. Cuando quieras usar tu dominio, escríbelo en **Custom domain** y sigue con el paso 3.
+**Los pasos 1 y 2 ya están hechos**: la web está en `main` y el archivo `CNAME` le asigna el dominio `www.lnaspace.com`. Falta el paso 3. La dirección provisional <https://izanmedia01-byte.github.io/LNAWeb/> lleva ahora al dominio, así que hasta completar el paso 3 se verá ahí la web antigua.
 
 ---
 
@@ -83,7 +83,7 @@ Si la casilla sale en gris, GitHub está creando el certificado. Vuelve en una h
 - [ ] `https://www.lnaspace.com` abre la web nueva
 - [ ] `https://lnaspace.com` lleva a la misma web
 - [ ] `https://www.lnaspace.com/prueba` muestra la página de error con Argos a la deriva
-- [ ] El selector ES, EN, VA funciona
+- [ ] El selector de idiomas funciona
 
 ---
 
