@@ -15,10 +15,24 @@
 
   var tipo = box.dataset.scene;
   var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var movil = matchMedia("(max-width: 860px)").matches;
+  var movil = matchMedia("(max-width: 860px), (pointer: coarse)").matches;
   var ligero = tipo === "drift" || tipo === "orbits" || tipo === "signal";
 
-  function sinWebGL() { document.documentElement.classList.add("no-webgl"); }
+  function sinWebGL() {
+    document.documentElement.classList.add("no-webgl");
+    if (quieto) return;
+    // Sin 3D, los destellos son 8 puntos de CSS que cambian de sitio al terminar cada ciclo
+    for (var i = 0; i < 8; i++) {
+      var d = document.createElement("i"); d.className = "destello";
+      var mover = function () {
+        this.style.left = Math.random() * 100 + "%"; this.style.top = Math.random() * 65 + "%";
+        this.style.setProperty("--t", (10 + Math.random() * 16).toFixed(0) + "px");
+      };
+      mover.call(d); d.addEventListener("animationiteration", mover);
+      d.style.animationDuration = (4 + Math.random() * 5).toFixed(1) + "s"; d.style.animationDelay = (-Math.random() * 6).toFixed(1) + "s";
+      box.appendChild(d);
+    }
+  }
   if (navigator.connection && navigator.connection.saveData) return sinWebGL();
   try {
     if (!document.createElement("canvas").getContext("webgl2")) return sinWebGL();
@@ -31,7 +45,8 @@
   function arrancar(T) {
     var canvas = document.createElement("canvas");
     box.appendChild(canvas);
-    var gl = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: ligero ? "low-power" : "high-performance" });
+    var gl = new T.WebGLRenderer({ canvas: canvas, antialias: !movil || tipo === "module" || tipo === "lost", alpha: true, powerPreference: ligero || movil ? "low-power" : "high-performance" });
+    // Nitidez: como máximo 1,5 en móvil, para no calentar el dispositivo
     var dpr = Math.min(window.devicePixelRatio || 1, ligero || movil ? 1.5 : 1.75);
     gl.setClearColor(0x03060b, 1);
     var scene = new T.Scene();
@@ -136,7 +151,7 @@
     function escenaTierra() {
       var sol = { value: new T.Vector3(0.5, 0.62, -0.6).normalize() };
       var centro = { value: new T.Vector3() }, radio = { value: 1 };
-      var estrellas = crearEstrellas(movil ? 900 : 2000, 1);
+      var estrellas = crearEstrellas(movil ? 420 : 2000, 1);
       scene.add(estrellas);
 
       var uni = {
@@ -145,7 +160,7 @@
         mas: { value: textura("earth-mask.webp") },
         sol: sol, nubes: { value: 0 }
       };
-      var tierra = new T.Mesh(new T.SphereGeometry(1, 128, 96), new T.ShaderMaterial({
+      var tierra = new T.Mesh(new T.SphereGeometry(1, movil ? 72 : 128, movil ? 48 : 96), new T.ShaderMaterial({
         uniforms: uni,
         vertexShader:
           "varying vec2 vUv; varying vec3 vN, vP; void main(){ vUv=uv; vN=normalize(mat3(modelMatrix)*normal);" +
@@ -177,7 +192,7 @@
       }));
 
       /* Atmósfera: densidad según la distancia del rayo visual al centro */
-      var atm = new T.Mesh(new T.SphereGeometry(1.22, 96, 64), new T.ShaderMaterial({
+      var atm = new T.Mesh(new T.SphereGeometry(1.22, movil ? 48 : 96, movil ? 32 : 64), new T.ShaderMaterial({
         side: T.BackSide, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
         uniforms: { sol: sol, centro: centro, radio: radio },
         vertexShader: "varying vec3 vP; void main(){ vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }",
@@ -379,7 +394,7 @@
 
     function escenaModulo() {
       iluminarEstudio();
-      var estrellas = crearEstrellas(movil ? 600 : 1300, 0.85); scene.add(estrellas);
+      var estrellas = crearEstrellas(movil ? 280 : 1300, 0.85); scene.add(estrellas);
       var mod = construirModulo(), g = mod.grupo; scene.add(g);
       window.LNA.escena = { gl: gl, T: T, scene: scene, cam: cam, mod: mod, estrellas: estrellas }; // útil para exportar imágenes
       var secciones = [].slice.call(document.querySelectorAll("[data-part]"));
@@ -413,7 +428,7 @@
 
     function escenaPerdida() {
       iluminarEstudio();
-      var estrellas = crearEstrellas(movil ? 700 : 1500, 1); scene.add(estrellas);
+      var estrellas = crearEstrellas(movil ? 320 : 1500, 1); scene.add(estrellas);
       var mod = construirModulo(), g = mod.grupo; scene.add(g);
       return function (t) {
         mod.poner(0.28 + Math.sin(t * 0.2) * 0.08, null, 1);
@@ -438,7 +453,7 @@
       var grupo = new T.Group();
       grupo.add(new T.Points(g, new T.ShaderMaterial({
         transparent: true, depthWrite: false,
-        uniforms: { mas: { value: textura("earth-mask.webp") }, noche: { value: textura("earth-night-2k.webp") }, tam: { value: dpr * (movil ? 1.7 : 2.3) } },
+        uniforms: { mas: { value: textura("earth-mask.webp") }, noche: { value: textura("earth-night-2k.webp") }, tam: { value: dpr * (movil ? 2.1 : 2.3) } },
         vertexShader:
           "uniform sampler2D mas, noche; uniform float tam; varying vec4 vC; void main(){ vec4 w=modelMatrix*vec4(position,1.);" +
           "vec3 N=normalize(mat3(modelMatrix)*position); float f=dot(N,normalize(cameraPosition-w.xyz));" +
@@ -448,7 +463,7 @@
         fragmentShader: "varying vec4 vC; void main(){ float d=length(gl_PointCoord-.5); gl_FragColor=vec4(vC.rgb,vC.a*smoothstep(.5,.3,d)); }"
       })));
       // Esfera oscura que oculta la cara trasera y añade un borde de luz
-      var nucleo = new T.Mesh(new T.SphereGeometry(0.985, 64, 48), new T.ShaderMaterial({
+      var nucleo = new T.Mesh(new T.SphereGeometry(0.985, movil ? 40 : 64, movil ? 28 : 48), new T.ShaderMaterial({
         vertexShader: "varying vec3 vN, vP; void main(){ vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; vN=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*w; }",
         fragmentShader: "varying vec3 vN, vP; void main(){ vec3 N=normalize(vN); float b=pow(1.-max(dot(N,normalize(cameraPosition-vP)),0.),2.6); gl_FragColor=vec4(vec3(.012,.024,.043)+vec3(.12,.3,.62)*b*(.35+.65*max(dot(N,normalize(vec3(.5,.7,.3))),0.)),1.); }"
       }));
@@ -457,8 +472,8 @@
     }
 
     function escenaGlobo(senal) {
-      var estrellas = crearEstrellas(movil ? 450 : 900, 0.8); scene.add(estrellas);
-      var globo = crearGlobo(movil ? 9000 : 18000), incl = new T.Group(), sistema = new T.Group();
+      var estrellas = crearEstrellas(movil ? 240 : 900, 0.8); scene.add(estrellas);
+      var globo = crearGlobo(movil ? 5000 : 18000), incl = new T.Group(), sistema = new T.Group();
       incl.add(globo); sistema.add(incl); scene.add(sistema);
       var orbitas = senal ? [] : [
         crearOrbita(1.22, 0.5, 0.35, 0.02, 0xffb650, 0.2), crearOrbita(1.42, 0.32, -0.5, -0.013, 0x6cd6ff, 0.16),
@@ -504,9 +519,37 @@
       };
     }
 
+    /* ---------- destellos ----------
+       Cada punto nace en un sitio al azar, brilla, se apaga y renace en otro distinto.
+       Todo ocurre en la tarjeta gráfica con una sola llamada de dibujo. Quedan detrás de los planetas. */
+    function crearDestellos(n) {
+      var sem = new Float32Array(n * 3);
+      for (var i = 0; i < n; i++) { sem[i * 3] = Math.random(); sem[i * 3 + 1] = 4.5 + Math.random() * 5.5; sem[i * 3 + 2] = Math.pow(Math.random(), 2.2); }
+      var g = new T.BufferGeometry();
+      g.setAttribute("position", new T.BufferAttribute(new Float32Array(n * 3), 3));
+      g.setAttribute("sem", new T.BufferAttribute(sem, 3));
+      var p = new T.Points(g, new T.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+        uniforms: { t: { value: 0 }, dpr: { value: dpr }, asp: { value: 1 }, fuerza: { value: 1 } },
+        vertexShader:
+          "attribute vec3 sem; uniform float t, dpr, asp; varying float vA, vC;" +
+          "float az(float x){ return fract(sin(x)*43758.5453); }" +
+          "void main(){ float k=t/sem.y+sem.x*9., c=mod(floor(k),997.), f=fract(k); float s=c*12.99+sem.x*78.23;" +
+          "vec2 h=vec2(az(s),az(s+37.7))*2.-1.; vA=smoothstep(0.,.16,f)*(1.-smoothstep(.2,.5,f)); vC=az(s+5.1);" +
+          "gl_Position=projectionMatrix*viewMatrix*vec4(h*vec2(asp,1.)*6.4,-14.,1.);" +
+          "gl_PointSize=(13.+sem.z*30.)*(.55+.45*vA)*dpr; }",
+        fragmentShader:
+          "uniform float fuerza; varying float vA, vC; void main(){ vec2 d=abs(gl_PointCoord-.5); float r=dot(d,d);" +
+          "float n=exp(-r*420.)*1.5+exp(-r*46.)*.16; float e=(exp(-d.x*95.)*exp(-d.y*11.)+exp(-d.y*95.)*exp(-d.x*11.))*.6;" +
+          "float b=smoothstep(.5,.3,max(d.x,d.y)); vec3 c=mix(vec3(.66,.82,1.),vec3(1.,.9,.74),step(.72,vC)); gl_FragColor=vec4(c,(n+e)*b*vA*fuerza); }"
+      }));
+      p.frustumCulled = false;
+      return p;
+    }
+
     /* =====================  DERIVA ENTRE ESTRELLAS (Galería)  ===================== */
     function escenaDeriva() {
-      var a = crearEstrellas(movil ? 900 : 1900, 1); scene.add(a);
+      var a = crearEstrellas(movil ? 420 : 1900, 1); scene.add(a);
       var orb = [crearOrbita(5.2, 0.3, 0.22, 0.012, 0xffb650, 0.12), crearOrbita(6.6, 0.24, 0.12, -0.007, 0x7ba0ee, 0.1)];
       orb.forEach(function (o) { o.position.set(2, -1.5, -8); scene.add(o); });
       return function (t) {
@@ -521,12 +564,15 @@
       earth: escenaTierra, module: escenaModulo, lost: escenaPerdida, drift: escenaDeriva,
       orbits: function () { return escenaGlobo(false); }, signal: function () { return escenaGlobo(true); }
     }[tipo]();
+    var destellos = crearDestellos(movil ? 14 : 26);
+    scene.add(destellos);
 
     /* ---------- tamaño y entrada ---------- */
     function medir() {
       W = box.clientWidth; H = box.clientHeight;
       if (!W || !H) return;
       gl.setPixelRatio(dpr); gl.setSize(W, H, false);
+      destellos.material.uniforms.asp.value = W / H; destellos.material.uniforms.dpr.value = dpr;
       cam.aspect = W / H; cam.updateProjectionMatrix();
       mediaH = Math.tan(cam.fov * Math.PI / 360) * cam.position.z; mediaW = mediaH * cam.aspect;
       vertical = W / H < 0.9;
@@ -547,11 +593,16 @@
 
     /* ---------- bucle: se detiene con la pestaña oculta y baja resolución si va lento ---------- */
     var previo = 0, reloj = 0, lentos = 0, cuadros = 0, vivo = false, id = 0;
-    var minimo = ligero ? 1000 / 32 : 0;
+    /* 60 fotogramas por segundo mientras se usa la página; al dejarla quieta baja a 30 y ahorra batería */
+    var uso = performance.now();
+    ["scroll", "pointermove", "pointerdown", "touchmove", "keydown"].forEach(function (e) {
+      window.addEventListener(e, function () { uso = performance.now(); }, { passive: true });
+    });
     function cuadro(ahora) {
       id = requestAnimationFrame(cuadro);
       if (quieto && !pendiente) return;
-      if (ahora - previo < minimo) return;
+      var minimo = ahora - uso > (movil ? 1800 : 6000) && (movil || ligero) ? 1000 / 32 : 1000 / 64;
+      if (ahora - previo < minimo - 2) return;
       var dt = Math.min(0.05, (ahora - previo) / 1000), real = ahora - previo;
       previo = ahora;
       if (!quieto) reloj += dt;
@@ -560,6 +611,8 @@
       scroll.s = vivo ? lerp(scroll.s, scroll.p, k) : scroll.p;
       pendiente = false;
       actualizar(quieto ? 6 : reloj, dt);
+      destellos.material.uniforms.t.value = quieto ? 6 : reloj;
+      destellos.material.uniforms.fuerza.value = Math.min(1.8, 1 / Math.max(0.3, opacidad));
       gl.render(scene, cam);
       if (vivo) canvas.style.opacity = opacidad.toFixed(3);
       if (!vivo) {

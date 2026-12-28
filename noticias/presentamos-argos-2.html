@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentamos Argos 2.0 · LNA Space</title>
+  <meta name="description" content="Más potente, más resistente y contado ante todo el claustro." data-i18n-attr="content:news.argos2.sum">
+  <link rel="canonical" href="https://www.lnaspace.com/noticias/presentamos-argos-2.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LNA Space">
+  <meta property="og:title" content="Presentamos Argos 2.0 · LNA Space">
+  <meta property="og:description" content="Más potente, más resistente y contado ante todo el claustro.">
+  <meta property="og:url" content="https://www.lnaspace.com/noticias/presentamos-argos-2.html">
+  <meta property="og:image" content="https://www.lnaspace.com/assets/img/galeria/presentacion-pantalla.jpg">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#03060b">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Las fuentes se cargan sin bloquear la página -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&amp;family=Michroma&amp;family=Saira:wght@300..600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&amp;family=Michroma&amp;family=Saira:wght@300..600&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js" defer blocking="render"></script>
+  <script src="../js/space-scene.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="nav.skip">Saltar al contenido</a>
+
+  <!-- Fondo 3D. Si no hay WebGL se ve el fondo estático de styles.css -->
+  <div class="space" data-scene="drift" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <nav class="nav__bar liquid" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+        <a class="logo" href="../index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
+        <!-- Escritorio: todas las páginas -->
+        <div class="nav__links">
+          <a href="../index.html" data-i18n="nav.home">Inicio</a>
+          <a href="../argos.html" data-i18n="nav.argos">Argos</a>
+          <a href="../mision.html" data-i18n="nav.mision">Misión</a>
+          <a href="../galeria.html" aria-current="true" data-i18n="nav.galeria">Novedades</a>
+          <a href="../contacto.html" data-i18n="nav.contacto">Contacto</a>
+          <span class="lens" aria-hidden="true"></span>
+        </div>
+        <!-- Móvil: anterior · actual (abre el menú) · siguiente -->
+        <div class="trio">
+          <a href="../mision.html"><span data-i18n="nav.mision">Misión</span></a>
+          <button class="cur" type="button" aria-expanded="false" aria-controls="menu"><span data-i18n="nav.galeria">Novedades</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+          <a href="../contacto.html"><span data-i18n="nav.contacto">Contacto</span></a>
+          <span class="lens" aria-hidden="true"></span>
+        </div>
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.lang">
+          <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" data-lang="va" aria-pressed="false" title="Valencià">VA</button>
+        </div>
+      </nav>
+      <div class="sheet liquid" id="menu">
+        <nav aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+          <a href="../index.html" style="--i:0" data-i18n="nav.home">Inicio</a>
+          <a href="../argos.html" style="--i:1" data-i18n="nav.argos">Argos</a>
+          <a href="../mision.html" style="--i:2" data-i18n="nav.mision">Misión</a>
+          <a href="../galeria.html" style="--i:3" aria-current="true" data-i18n="nav.galeria">Novedades</a>
+          <a href="../contacto.html" style="--i:4" data-i18n="nav.contacto">Contacto</a>
+        </nav>
+        <a class="logo" href="../index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- PLANTILLA DE NOTICIA. Para crear otra: duplica este archivo, cambia "news.argos2" por tu clave nueva
+         (añade sus textos en js/i18n.js) y actualiza <title>, descripción y direcciones de la cabecera. -->
+    <article class="section" style="padding-top:10.5rem">
+      <div class="wrap">
+        <div class="article">
+          <div class="article__top enter">
+            <a class="link" href="../galeria.html" data-i18n="news.back">Todas las novedades</a>
+            <p class="data is-sun" data-i18n="news.argos2.date">25 febrero 2026</p>
+          </div>
+          <h1 class="hero-title" data-i18n="news.argos2.title">Presentamos Argos 2.0</h1>
+          <br>
+          <p class="lede" data-i18n="news.argos2.sum">Más potente, más resistente y contado ante todo el claustro.</p>
+          <div class="slot">
+            <!-- FOTO principal: horizontal, 1600 px de ancho o más -->
+            <img src="../assets/img/galeria/presentacion-pantalla.jpg" width="1172" height="968" alt="Argos 2.0 ante el claustro" data-i18n-attr="alt:img.presentacion-pantalla" decoding="async">
+          </div>
+          <p class="copy" data-i18n="news.argos2.p1">Durante meses, el departamento de electrónica se ha volcado en el diseño de Argos 2.0. La nueva versión es más potente y resiste mejor.</p>
+          <p class="copy" data-i18n="news.argos2.p2">En paralelo, el equipo de relaciones públicas presentó los avances y el estado del proyecto ante el claustro del IES Miquel Peris i Segarra.</p>
+        </div>
+        <!-- MÁS FOTOS de la noticia -->
+        <div class="trioF trioF--3">
+          <figure class="slot"><img src="../assets/img/galeria/mini/presentacion-micro.webp" width="1536" height="2048" alt="Presentación de Argos 2.0" data-i18n-attr="alt:img.presentacion-micro" loading="lazy" decoding="async"><figcaption><span data-i18n="img.presentacion-micro">Presentación de Argos 2.0</span></figcaption></figure>
+          <figure class="slot"><img src="../assets/img/galeria/mini/presentacion-publico.webp" width="1536" height="2048" alt="El público, de cerca" data-i18n-attr="alt:img.presentacion-publico" loading="lazy" decoding="async"><figcaption><span data-i18n="img.presentacion-publico">El público, de cerca</span></figcaption></figure>
+          <figure class="slot"><img src="../assets/img/galeria/mini/presentacion-web.webp" width="1536" height="2048" alt="Así lo contamos en redes" data-i18n-attr="alt:img.presentacion-web" loading="lazy" decoding="async"><figcaption><span data-i18n="img.presentacion-web">Así lo contamos en redes</span></figcaption></figure>
+        </div>
+        <div class="more">
+          <h2 class="h1" style="padding-top:3.5rem" data-i18n="news.more">Más novedades</h2>
+          <div class="ncards">
+            <article class="ncard glass"><div class="slot"><img src="../assets/img/galeria/mini/water-rockets-2025.webp" width="2000" height="1334" alt="Lanzamiento en Water Rockets 2025" data-i18n-attr="alt:img.water-rockets-2025" loading="lazy" decoding="async"></div><div><p class="data" data-i18n="news.horizontes.date">7 noviembre 2025</p><h3 class="h2"><a href="nuevos-horizontes.html" data-i18n="news.horizontes.title">Nuevos horizontes para Argos</a></h3></div></article>
+            <article class="ncard glass"><div class="slot"><img src="../assets/img/galeria/mini/prototipo-cableado.webp" width="1536" height="2048" alt="Prototipo cableado" data-i18n-attr="alt:img.prototipo-cableado" loading="lazy" decoding="async"></div><div><p class="data" data-i18n="news.prueba.date">26 enero 2025</p><h3 class="h2"><a href="argos-24-horas.html" data-i18n="news.prueba.title">Argos funciona: 24 horas de datos</a></h3></div></article>
+            <article class="ncard glass"><div class="slot"><img src="../assets/img/galeria/mini/montaje-componentes.webp" width="2048" height="1536" alt="Montaje de componentes" data-i18n-attr="alt:img.montaje-componentes" loading="lazy" decoding="async"></div><div><p class="data" data-i18n="news.navidad.date">5 enero 2025</p><h3 class="h2"><a href="avances-navidenos.html" data-i18n="news.navidad.title">Avances navideños en Argos</a></h3></div></article>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__top">
+        <div>
+          <a class="logo" href="../index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
+          <p data-i18n="foot.text">Estudiantes del Grau de Castelló rumbo al espacio.</p>
+        </div>
+        <div class="foot__cols">
+          <nav aria-label="Páginas" data-i18n-attr="aria-label:foot.pages">
+            <a href="../index.html" data-i18n="nav.home">Inicio</a>
+            <a href="../argos.html" data-i18n="nav.argos">Argos</a>
+            <a href="../mision.html" data-i18n="nav.mision">Misión</a>
+            <a href="../galeria.html" data-i18n="nav.galeria">Novedades</a>
+            <a href="../contacto.html" data-i18n="nav.contacto">Contacto</a>
+          </nav>
+          <nav aria-label="Redes" data-i18n-attr="aria-label:foot.social">
+            <a href="https://www.instagram.com/lna_space/" rel="noopener"><i aria-hidden="true">📸</i> Instagram</a>
+            <a href="https://youtube.com/@lnaspace" rel="noopener"><i aria-hidden="true">▶️</i> YouTube</a>
+            <a href="https://www.tiktok.com/@lna.space" rel="noopener"><i aria-hidden="true">🎵</i> TikTok</a>
+            <a href="mailto:lna.space.official@gmail.com"><i aria-hidden="true">✉️</i> <span data-i18n="con.mail">Correo</span></a>
+          </nav>
+        </div>
+      </div>
+      <div class="foot__end data">
+        <span>© 2026 LNA Space</span>
+        <span data-i18n="foot.credit">Imágenes de la Tierra: NASA</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="lap glass" type="button" aria-label="Volver arriba" data-i18n-attr="aria-label:nav.top">
+    <svg viewBox="0 0 54 54" aria-hidden="true">
+      <circle class="planet" cx="27" cy="27" r="8"/>
+      <circle class="track" cx="27" cy="27" r="21"/>
+      <circle class="arc" cx="27" cy="27" r="21" pathLength="100" transform="rotate(-90 27 27)"/>
+      <circle class="sat" cx="27" cy="6" r="3.2"/>
+    </svg>
+  </button>
+</body>
+</html>

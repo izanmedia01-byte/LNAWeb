@@ -99,7 +99,7 @@ Ahora el formulario abre la aplicación de correo del visitante con el mensaje y
 Todo se puede hacer desde la web de GitHub. Cada cambio se publica solo en uno o dos minutos.
 
 - **Textos:** abre `js/i18n.js`, pulsa el lápiz y edita la frase en los tres idiomas.
-- **Fotos y vídeos:** entra en `assets/img/galeria/`, pulsa **Add file → Upload files** y sigue el comentario `FOTO:` de la página. Está explicado en `STYLE_GUIDE.md`.
+- **Fotos y vídeos:** entra en `assets/img/galeria/`, pulsa **Add file → Upload files**. El resto está explicado en `STYLE_GUIDE.md`.
 
 ## Si algo falla
 

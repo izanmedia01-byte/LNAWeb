@@ -69,7 +69,7 @@ Reglas:
 
 ## Animación de entrada (`js/intro.js`)
 
-Solo en Inicio, 0,9 segundos. Sale al entrar directamente por primera vez y al recargar. No sale al llegar desde otra página de la web, con atrás/adelante ni con "reducir movimiento". La duración se cambia en `DURACION`.
+Solo en Inicio, 1 segundo. Sale al entrar directamente por primera vez y al recargar. No sale al llegar desde otra página de la web, con atrás/adelante ni con "reducir movimiento". La duración se cambia en `DURACION`.
 
 ## Animación
 
@@ -118,12 +118,30 @@ assets/video/         vídeos propios
 
 Abre `js/i18n.js`, busca la frase y edítala en los tres idiomas. No hace falta tocar el HTML: lo que hay ahí es la copia en español que leen los buscadores.
 
+## Fotos
+
+- `assets/img/galeria/`: foto grande en `.jpg` (la que se descarga).
+- `assets/img/galeria/mini/`: la misma foto, ligera, en `.webp` y unos 1000 px (la que se ve en la página).
+- `assets/img/equipo/`: retratos verticales, 900 × 1200 px.
+- El pie de cada foto está en `js/i18n.js` con la clave `img.nombre-de-la-foto`.
+- Toda foto lleva `loading="lazy" decoding="async"`, salvo las que se ven nada más abrir la página.
+- Antes de subir una foto, quita la ubicación GPS y comprueba que las personas (o sus familias, si son menores) están de acuerdo.
+
+## Textos: menos es más
+
+- Titulares: 8 palabras como máximo. Subtítulo: una frase corta.
+- Tarjetas: un dato y hasta 15 palabras. Los detalles van en la noticia.
+
+## Destellos
+
+Todas las páginas tienen estrellas que brillan un momento en un punto al azar, se apagan y reaparecen en otro. La cantidad se cambia en `js/space-scene.js`, en `crearDestellos` (menos en móvil para no gastar batería).
+
 ## Añadir una noticia
 
 1. Duplica un archivo de `noticias/` y ponle un nombre corto con guiones, por ejemplo `nuevo-viaje.html`.
-2. En `js/i18n.js`, copia un grupo de claves `news.NOMBRE.*` y escribe el texto en los tres idiomas.
-3. En tu archivo nuevo, cambia las claves antiguas por las nuevas y actualiza el título, la descripción y las direcciones de la cabecera.
-4. En `galeria.html`, copia un bloque `<li>` de la lista de novedades y apunta al archivo nuevo.
+2. En `js/i18n.js`, copia un grupo de claves `news.…`, cámbiale el nombre y escribe los textos en los tres idiomas.
+3. En el archivo nuevo, cambia las claves, las fotos y los datos de la cabecera.
+4. En `galeria.html`, copia un bloque `<article class="ncard">` y cambia la foto, el enlace y las claves. Haz lo mismo en `index.html` si es de lo último.
 5. Añade la dirección a `sitemap.xml`.
 
 ## Botón de descarga de la galería
@@ -134,10 +152,6 @@ Aparece solo en cada foto real. Descarga el mismo archivo que se ve; para ofrece
 
 Cada tarjeta de `mision.html` guarda sus méritos en `member__more`. La ventana usa la misma foto que la tarjeta: al poner la foto una vez, sale en los dos sitios.
 
-## Poner una foto real
+## Cambiar una foto
 
-1. Sube la foto a la carpeta que indica el comentario `FOTO:` del HTML.
-2. En ese mismo punto, borra el bloque `<div class="slot__mark">…</div>`.
-3. Quita las marcas de comentario `<!--` y `-->` que rodean la línea `<img …>`.
-
-Formato recomendado: `.jpg` o `.webp` de menos de 400 KB.
+Sube la nueva con el mismo nombre y a la misma carpeta: sustituye a la anterior en toda la web. En la galería, cambia las dos versiones (la grande y la de `mini/`).
