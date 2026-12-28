@@ -3,22 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.home.title">LNA Space · Proyecto Argos</title>
-  <meta name="description" content="Equipo de estudiantes del Grau de Castelló que desarrolla Argos, un módulo experimental que mide luz y temperatura para operar en el espacio." data-i18n-attr="content:meta.home.desc">
+  <title data-i18n="meta.home.title">LNA Space · Estudiantes que llevan el Proyecto Argos al espacio</title>
+  <meta name="description" content="LNA Space es un equipo aeroespacial de estudiantes del Grau de Castelló. Desarrollamos Argos, un módulo para satélites que mide luz y temperatura en el espacio." data-i18n-attr="content:meta.home.desc">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.lnaspace.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LNA Space">
-  <meta property="og:title" content="LNA Space · Proyecto Argos">
-  <meta property="og:description" content="Equipo de estudiantes del Grau de Castelló que desarrolla Argos, un módulo experimental que mide luz y temperatura para operar en el espacio.">
+  <meta property="og:title" content="LNA Space · Estudiantes que llevan el Proyecto Argos al espacio">
+  <meta property="og:description" content="LNA Space es un equipo aeroespacial de estudiantes del Grau de Castelló. Desarrollamos Argos, un módulo para satélites que mide luz y temperatura en el espacio.">
   <meta property="og:url" content="https://www.lnaspace.com/">
+  <!-- Imagen al compartir (WhatsApp, X, LinkedIn…): el logo completo, 1200 × 630 px -->
   <meta property="og:image" content="https://www.lnaspace.com/assets/img/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logotipo de LNA Space: un satélite dibujado en azul sobre un cielo de estrellas">
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LNA Space · Estudiantes que llevan el Proyecto Argos al espacio">
+  <meta name="twitter:description" content="LNA Space es un equipo aeroespacial de estudiantes del Grau de Castelló. Desarrollamos Argos, un módulo para satélites que mide luz y temperatura en el espacio.">
+  <meta name="twitter:image" content="https://www.lnaspace.com/assets/img/og-image.jpg">
+  <meta name="twitter:image:alt" content="Logotipo de LNA Space: un satélite dibujado en azul sobre un cielo de estrellas">
   <meta name="theme-color" content="#03060b">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Las fuentes se cargan sin bloquear la página -->
@@ -30,6 +40,78 @@
   <script src="js/intro.js"></script>
   <script src="js/main.js" defer blocking="render"></script>
   <script src="js/space-scene.js" defer></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Organization",
+    "ResearchProject"
+   ],
+   "@id": "https://www.lnaspace.com/#organizacion",
+   "name": "LNA Space",
+   "alternateName": "Proyecto Argos",
+   "url": "https://www.lnaspace.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.lnaspace.com/assets/img/logo-lna-space.png",
+    "width": 950,
+    "height": 950
+   },
+   "image": "https://www.lnaspace.com/assets/img/og-image.jpg",
+   "description": "LNA Space es un equipo aeroespacial de estudiantes del Grau de Castelló. Desarrollamos Argos, un módulo para satélites que mide luz y temperatura en el espacio.",
+   "email": "lna.space.official@gmail.com",
+   "foundingLocation": {
+    "@type": "Place",
+    "name": "IES Miquel Peris i Segarra, Grau de Castelló"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Grau de Castelló",
+    "addressRegion": "Castellón",
+    "addressCountry": "ES"
+   },
+   "knowsAbout": [
+    "Satélites",
+    "Ingeniería aeroespacial",
+    "Temperatura en órbita",
+    "Electrónica",
+    "Arduino"
+   ],
+   "award": [
+    "Segundo premio TEC en Vilaciència 2026"
+   ],
+   "sameAs": [
+    "https://www.instagram.com/lna_space/",
+    "https://youtube.com/@lnaspace",
+    "https://www.tiktok.com/@lna.space"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.lnaspace.com/#web",
+   "url": "https://www.lnaspace.com/",
+   "name": "LNA Space",
+   "publisher": {
+    "@id": "https://www.lnaspace.com/#organizacion"
+   },
+   "inLanguage": [
+    "es",
+    "en",
+    "ca-valencia",
+    "fr",
+    "nl",
+    "de",
+    "it",
+    "pt",
+    "ja",
+    "zh-Hans"
+   ]
+  }
+ ]
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="nav.skip">Saltar al contenido</a>
@@ -40,7 +122,7 @@
   <header class="nav">
     <div class="wrap">
       <nav class="nav__bar liquid" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
-        <a class="logo" href="index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
+        <a class="logo" href="index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><img src="assets/img/logo-lna-space.webp" width="400" height="400" alt="LNA Space" decoding="async"></a>
         <!-- Escritorio: todas las páginas -->
         <div class="nav__links">
           <a href="index.html" aria-current="page" data-i18n="nav.home">Inicio</a>
@@ -232,7 +314,7 @@
     <div class="wrap">
       <div class="foot__top">
         <div>
-          <a class="logo" href="index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
+          <a class="logo" href="index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><img src="assets/img/logo-lna-space.webp" width="400" height="400" alt="LNA Space" decoding="async"></a>
           <p data-i18n="foot.text">Estudiantes del Grau de Castelló rumbo al espacio.</p>
         </div>
         <div class="foot__cols">

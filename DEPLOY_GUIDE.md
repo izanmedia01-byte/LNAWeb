@@ -97,6 +97,18 @@ Cada mensaje llega a `lna.space.official@gmail.com` a través de <https://formsu
 
 Para usar otro correo, cambia la dirección en `contacto.html`: aparece en `data-endpoint`, `data-mail` y `action` del formulario.
 
+## Google y vista previa al compartir
+
+Las direcciones de la imagen social, de `sitemap.xml` y de las etiquetas para Google apuntan a `https://www.lnaspace.com`. Empiezan a funcionar **cuando conectes el dominio**; con la dirección provisional la imagen no aparece.
+
+Con el dominio ya conectado:
+
+1. Entra en <https://search.google.com/search-console>, añade `lnaspace.com` y verifica el dominio en IONOS.
+2. En **Sitemaps**, envía `https://www.lnaspace.com/sitemap.xml`.
+3. Si WhatsApp o LinkedIn muestran una imagen antigua, pasa el enlace por <https://developers.facebook.com/tools/debug/> o <https://www.linkedin.com/post-inspector/> para refrescarla.
+
+Al añadir una noticia, añade también su dirección a `sitemap.xml`.
+
 ## Cambiar cosas más adelante
 
 Todo se puede hacer desde la web de GitHub. Cada cambio se publica solo en uno o dos minutos.
