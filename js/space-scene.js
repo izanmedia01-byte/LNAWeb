@@ -636,3 +636,118 @@
     id = requestAnimationFrame(cuadro);
   }
 })();
+
+/* ==========================================================================
+   ESFERA TÉRMICA · Tierra de la sección "Del calor al frío" (index.html)
+   Un lienzo pequeño, detrás del dibujo de la órbita. Mezcla el mapa real de la
+   Tierra con un mapa de calor: ámbar donde da el Sol, azul donde no llega.
+   Solo se dibuja mientras está en pantalla. Sin WebGL queda la esfera sencilla.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var TEX = document.currentScript.src.replace(/js\/[^\/]*$/, "assets/textures/");
+  var c = document.getElementById("sim-globe");
+  if (!c) return;
+  var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tactil = matchMedia("(max-width: 860px), (pointer: coarse)").matches;
+  var gl, uT, uR, visible = false, id = 0, previo = 0, giro = 0, listas = 0;
+
+  var VS = "#version 300 es\nin vec2 a; void main(){ gl_Position=vec4(a,0.,1.); }";
+  var FS = ["#version 300 es",
+    "precision highp float; uniform vec2 R; uniform float t; uniform sampler2D dia, mas, noc; out vec4 o;",
+    "float h(vec3 p){ p=fract(p*.3183+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }",
+    "float n(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);",
+    "  return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),",
+    "             mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }",
+    "vec2 uv(vec3 p){ return vec2(atan(p.z,-p.x)/6.28318, acos(clamp(p.y,-1.,1.))/3.14159); }",
+    // paleta de cámara térmica: noche añil, azul, cian, crema, ámbar y blanco cálido
+    "vec3 calor(float k){ vec3 c=mix(vec3(.03,.05,.2),vec3(.04,.2,.56),smoothstep(0.,.3,k)); c=mix(c,vec3(.2,.62,.86),smoothstep(.26,.5,k)); c=mix(c,vec3(.93,.74,.56),smoothstep(.46,.66,k));",
+    "  c=mix(c,vec3(1.,.56,.16),smoothstep(.62,.84,k)); return mix(c,vec3(1.,.86,.62),smoothstep(.86,1.,k)); }",
+    "void main(){",
+    "  vec2 q=(gl_FragCoord.xy/R-.5)*vec2(400.,320.)/137.; float d=length(q), px=400./137./R.x; vec3 S=normalize(vec3(-1.,.12,.36));",
+    "  vec3 col=vec3(0); float alfa=0.;",
+    // sombra de la Tierra: un cono que se difumina al alejarse
+    "  float so=smoothstep(1.02,.45,abs(q.y)+max(q.x-.9,0.)*.5)*smoothstep(-.1,.3,q.x)*(1.-smoothstep(.95,1.44,q.x)); alfa=so*.7;",
+    // atmósfera: capa fina brillante y halo ancho, cálidos hacia el Sol y azules hacia la noche
+    "  float al=max(d-1.,0.), lado=dot(q/max(d,.001),normalize(S.xy)), sl=smoothstep(-.55,.7,lado);",
+    "  vec3 at=mix(vec3(.2,.5,1.),vec3(.62,.82,1.),sl)*exp(-al/.018)*(.1+.95*sl)+mix(vec3(.12,.34,.95),vec3(1.,.66,.34),smoothstep(.2,1.,lado)*.65)*exp(-al/.06)*(.05+.42*sl);",
+    "  at*=smoothstep(1.46,1.2,d); col+=at; alfa=max(alfa,clamp(max(at.r,max(at.g,at.b)),0.,1.));",
+    "  if(d<1.+px*1.5){ vec2 qq=q/max(1.,d+.0005); vec3 N=vec3(qq,sqrt(max(0.,1.-dot(qq,qq))));",
+    "    float a=t, ci=cos(.41),si=sin(.41), cl=cos(.42),sl2=sin(.42); vec3 p=vec3(N.x*ci+N.y*si,-N.x*si+N.y*ci,N.z); vec3 s=vec3(S.x*ci+S.y*si,-S.x*si+S.y*ci,S.z);",
+    "    p=vec3(p.x,p.y*cl+p.z*sl2,-p.y*sl2+p.z*cl); s=vec3(s.x,s.y*cl+s.z*sl2,-s.y*sl2+s.z*cl);",
+    "    mat2 g=mat2(cos(a),-sin(a),sin(a),cos(a)); p.xz=g*p.xz; s.xz=g*s.xz;",
+    // la costura del mapa se evita eligiendo la coordenada con derivada más suave
+    "    vec2 u=uv(p); vec2 dx=dFdx(u),dy=dFdy(u); dx.x-=round(dx.x); dy.x-=round(dy.x);",
+    "    vec2 v=uv(normalize(p+s*.012));",
+    "    vec3 di=textureGrad(dia,u,dx,dy).rgb, di2=textureGrad(dia,v,dx,dy).rgb; float nu=textureGrad(mas,u,dx,dy).g, nu2=textureGrad(mas,uv(normalize(p+s*.03)),dx,dy).g, ci2=textureGrad(noc,u,dx,dy).r;",
+    "    float tierra=smoothstep(-.02,.06,max(di.r,di.g)-di.b*.92), fino=n(p*34.)*.6+n(p*71.)*.4;",
+    "    float rel=(dot(di,vec3(.333))-dot(di2,vec3(.333)))*2.2*tierra+(fino-.5)*.22*tierra;",
+    "    float nl=dot(N,S), luz=smoothstep(-.1,.75,nl+rel*smoothstep(-.1,.3,nl)), nube=smoothstep(.2,.9,nu+(fino-.5)*.25), nv=N.z;",
+    "    vec3 sup=(di*1.2/(1.+di*.45))*(1.-smoothstep(.3,.9,nu2)*.35); sup=mix(sup,vec3(.8,.85,.92),nube*.8);",
+    // temperatura: manda el Sol; la tierra se calienta más que el mar y las nubes enfrían
+    "    float k=smoothstep(-.5,1.,nl)*.86+.05; k+=(tierra-.4)*.13*smoothstep(-.3,.6,nl)-nube*.12+(fino-.5)*.07+rel*.12; k=clamp(k,0.,1.);",
+    "    vec3 te=calor(k); float gris=dot(sup,vec3(.3,.59,.11));",
+    "    vec3 c=sup*(luz*1.12+.012)*vec3(1.,.97,.92); c=mix(c,te*(.3+gris*1.05)*(.42+luz*.62),.6); c+=te*(.05+.13*smoothstep(.5,-.4,nl));",
+    "    vec3 H=normalize(S+vec3(0,0,1)); c+=vec3(1.,.84,.6)*pow(max(dot(N,H),0.),48.)*(1.-tierra)*(1.-nube)*.3*luz;",
+    "    c+=vec3(1.,.45,.2)*exp(-pow((nl-.04)/.1,2.))*.05*(.5+nube);",
+    "    c+=vec3(1.,.7,.36)*smoothstep(.16,.6,ci2)*(1.-smoothstep(-.2,.04,nl))*(1.-nube*.6)*1.1;",
+    "    float fr=pow(1.-nv,2.6); c+=mix(vec3(.16,.42,1.),vec3(.6,.82,1.),sl)*fr*(.14+.7*smoothstep(-.4,.5,nl)); c*=mix(.72,1.,smoothstep(0.,.35,nv));",
+    "    float b=1.-smoothstep(1.-px,1.+px*1.5,d); col=mix(col,c,b); alfa=mix(alfa,1.,b); }",
+    "  col+=(h(vec3(gl_FragCoord.xy,1.))-.5)/160.*alfa; o=vec4(clamp(col,0.,1.),alfa); }"].join("\n");
+
+  function iniciar() {
+    gl = c.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
+    if (!gl) return false;
+    var p = gl.createProgram();
+    [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); gl.attachShader(p, s); });
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return false;
+    gl.useProgram(p);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var a = gl.getAttribLocation(p, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    var aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+    uT = gl.getUniformLocation(p, "t"); uR = gl.getUniformLocation(p, "R");
+    [["dia", "earth-day.webp"], ["mas", "earth-mask.webp"], ["noc", "earth-night-2k.webp"]].forEach(function (x, i) {
+      var im = new Image();
+      im.onload = function () {
+        gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (aniso) gl.texParameteri(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.uniform1i(gl.getUniformLocation(p, x[0]), i);
+        if (++listas === 3) { medir(); arrancar(); }
+      };
+      im.src = TEX + x[1];
+    });
+    c.addEventListener("webglcontextlost", function () { cancelAnimationFrame(id); listas = 0; c.parentNode.classList.remove("is-live"); });
+    new ResizeObserver(medir).observe(c);
+    return true;
+  }
+  function medir() {
+    var k = Math.min(window.devicePixelRatio || 1, tactil ? 1.5 : 2), w = Math.round(c.clientWidth * k), h = Math.round(c.clientHeight * k);
+    if (!w || !h) return;
+    c.width = w; c.height = h; gl.viewport(0, 0, w, h); gl.uniform2f(uR, w, h);
+    if (listas === 3) pintar();
+  }
+  function pintar() { gl.uniform1f(uT, 2.2 - giro); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  function arrancar() {
+    if (listas < 3 || !visible) return;
+    pintar(); c.parentNode.classList.add("is-live");
+    cancelAnimationFrame(id);
+    if (!quieto) { previo = performance.now(); id = requestAnimationFrame(cuadro); }
+  }
+  function cuadro(ahora) {
+    if (!visible || listas < 3) return;
+    id = requestAnimationFrame(cuadro);
+    if (ahora - previo < 31) return; // gira despacio: 30 imágenes por segundo bastan
+    giro += Math.min(80, ahora - previo) * 0.00007; previo = ahora; pintar();
+  }
+  var preparada = false;
+  new IntersectionObserver(function (es) { // se prepara un poco antes de llegar
+    if (preparada || !es[0].isIntersecting) return;
+    preparada = true;
+    try { iniciar(); } catch (e) { /* queda la esfera sencilla */ }
+  }, { rootMargin: "500px" }).observe(c);
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) arrancar(); }).observe(c);
+})();

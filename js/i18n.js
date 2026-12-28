@@ -58,6 +58,7 @@
 
     "sim.title": { es: "Del calor al frío en 95 minutos", en: "From heat to cold in 95 minutes", va: "De la calor al fred en 95 minuts" },
     "sim.lede": { es: "Mueve el satélite y cambia su acabado.", en: "Move the satellite and change its finish.", va: "Mou el satèl·lit i canvia el seu acabat." },
+    "sim.lede.touch": { es: "Desliza el control y mira cómo cambia.", en: "Slide the control and watch it change.", va: "Llisca el control i mira com canvia." },
     "sim.light": { es: "Luz solar", en: "Sunlight", va: "Llum solar" },
     "sim.temp": { es: "Temperatura", en: "Temperature", va: "Temperatura" },
     "sim.finish": { es: "Acabado", en: "Finish", va: "Acabat" },

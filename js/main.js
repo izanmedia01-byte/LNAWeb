@@ -57,7 +57,7 @@
   }
 
   /* ---------- Navegación: la lente se desliza y se estira entre enlaces ---------- */
-  var barra = $(".nav__bar"), hoja = $(".sheet"), botonMenu = $(".trio .cur"), lang = $(".lang");
+  var barra = $(".nav__bar"), hoja = $(".sheet"), botonMenu = $(".nav__cur"), lang = $(".lang");
   if (barra) (function () {
     var lBarra = refracta && crearLente("lente-barra"), lMovil = refracta && crearLente("lente-movil");
     if (refracta) document.documentElement.classList.add("refracta");
@@ -65,11 +65,11 @@
 
     function caja(el) { return { a: el.offsetLeft, b: el.offsetLeft + el.offsetWidth }; }
     function preparar() {
-      grupo = $$(".nav__links, .trio", barra).filter(function (g) { return g.offsetParent; })[0];
-      if (!grupo) return;
-      lente = $(".lens", grupo);
-      casa = $("[aria-current], .cur", grupo) || null;
+      grupo = $$(".nav__links", barra).filter(function (g) { return g.offsetParent; })[0];
       if (lBarra) lBarra.medir(barra.offsetWidth, barra.offsetHeight, 32, 30);
+      if (!grupo) { lente = meta = null; return; } // en móvil no hay lente: solo página actual e idioma
+      lente = $(".lens", grupo);
+      casa = $("[aria-current]", grupo) || null;
       if (!casa) { lente.classList.remove("is-on"); return; }
       meta = casa; var c = caja(casa); izq = c.a; der = c.b; vi = vd = 0; pintar();
       if (lMovil) lMovil.medir(der - izq, lente.offsetHeight, 20, 12);
@@ -81,6 +81,7 @@
       if (lMovil) lMovil.ancho(Math.max(20, der - izq));
     }
     function paso(ahora) {
+      if (!lente || !meta) { moviendo = false; return; }
       var dt = Math.min(0.032, (ahora - antes) / 1000) || 0.016; antes = ahora;
       var c = caja(meta), dcha = c.a > izq; // el borde que va delante tira más: así se estira
       for (var i = 0; i < 2; i++) {
@@ -101,13 +102,13 @@
     }
     function volver() { if (casa) ir(casa); else if (lente) lente.classList.remove("is-on"); }
 
-    $$(".nav__links a, .trio a, .trio button", barra).forEach(function (a) {
+    $$(".nav__links a", barra).forEach(function (a) {
       a.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") ir(a); });
       a.addEventListener("pointerdown", function () { ir(a); });
       a.addEventListener("focus", function () { if (a.matches(":focus-visible")) ir(a); });
       a.addEventListener("blur", volver);
     });
-    $$(".nav__links, .trio", barra).forEach(function (g) { g.addEventListener("pointerleave", volver); g.addEventListener("pointercancel", volver); });
+    $$(".nav__links", barra).forEach(function (g) { g.addEventListener("pointerleave", volver); g.addEventListener("pointercancel", volver); });
 
     /* Al hacer scroll gira el brillo del borde y la lente se desplaza un poco */
     var yPrev = scrollY;
@@ -266,12 +267,21 @@
       });
     });
     rango.addEventListener("input", function () { auto = false; fase = Math.min(0.9999, rango.value / 1000); pintar(); });
+    // Si el dedo pasa por el control para desplazar la página, el navegador cancela el toque: se deshace el cambio
+    var antes = null;
+    rango.addEventListener("pointerdown", function (e) { antes = e.pointerType === "mouse" ? null : { fase: fase, auto: auto }; }, true);
+    rango.addEventListener("pointercancel", function () {
+      if (!antes) return;
+      fase = antes.fase; auto = antes.auto; antes = null; pintar();
+      if (auto && visible) { previo = performance.now(); requestAnimationFrame(paso); }
+    });
     var orb = $("#sim-orbit"), arrastra = false;
     function mover(e) {
       var r = orb.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width * 400 - 200, dy = (e.clientY - r.top) / r.height * 320 - 160;
       fase = ((Math.atan2(dy, dx) - Math.PI) / (Math.PI * 2) + 2) % 1; pintar();
     }
-    orb.addEventListener("pointerdown", function (e) { arrastra = true; auto = false; orb.setPointerCapture(e.pointerId); mover(e); });
+    // Solo con ratón: en pantallas táctiles el dedo sirve para desplazar la página
+    orb.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; arrastra = true; auto = false; orb.setPointerCapture(e.pointerId); mover(e); });
     orb.addEventListener("pointermove", function (e) { if (arrastra) mover(e); });
     ["pointerup", "pointercancel"].forEach(function (n) { orb.addEventListener(n, function () { arrastra = false; }); });
     new IntersectionObserver(function (es) {

@@ -1,6 +1,6 @@
 /* ==========================================================================
    LNA SPACE · Animación de entrada (solo en index.html)
-   La Tierra y Argos en órbita, en 1 segundo. Todo se dibuja con un único
+   Un eclipse en 1 segundo: la Tierra gira y el Sol recorre su borde. Todo se dibuja con un único
    programa de WebGL: no descarga librerías, texturas ni modelos,
    así que arranca al instante aunque la conexión sea lenta.
 
@@ -37,15 +37,15 @@
     // Mapa en miniatura: arriba el día; abajo, nubes (izquierda) y luces de ciudad (derecha)
     "vec3 dia(vec2 u){ return texture2D(M,vec2(u.x,clamp(u.y,.01,.99)*.5)).rgb; }",
     "float capa(vec2 u,float k){ return texture2D(M,vec2(clamp(u.x,.004,.996)*.5+k*.5,.5+clamp(u.y,.01,.99)*.5)).g; }",
-    "float caja(vec3 o, vec3 d, vec3 b, out vec3 n){ vec3 m=1./d, k=abs(m)*b, a=-m*o-k, z=-m*o+k; float e=max(max(a.x,a.y),a.z), s=min(min(z.x,z.y),z.z);",
-    "  if(e>s||s<0.) return 1e5; n=-sign(d)*step(a.yzx,a.xyz)*step(a.zxy,a.xyz); return e; }",
     "void main(){",
     "  vec2 q=(2.*gl_FragCoord.xy-R)/R.y; float as=R.x/R.y, e=1.-pow(1.-P,3.);",
-    "  vec3 S=normalize(vec3(mix(.95,.42,e),mix(.3,.66,e),mix(.12,-.6,e))), ro=vec3(0,0,10), rd=normalize(vec3(q*.268,-1.));",
+    // Eclipse: el Sol está detrás de la Tierra, recorre su borde (fi) y emerge arriba a la derecha
+    "  float g0=clamp(P/.7,0.,1.), sm=g0*g0*(3.-2.*g0), fi=1.004+4.9*(1.-sm), ecl=1.-smoothstep(.5,.95,P);",
+    "  vec3 S=normalize(vec3(.782*cos(fi),.782*sin(fi),mix(-1.9,-.6,sm))), ro=vec3(0,0,10), rd=normalize(vec3(q*.268,-1.));",
     // La Tierra acaba con la posición, el giro y la luz de la portada, para que el fundido encaje
     "  bool v=as<.9; float f=e*e*(3.-2.*e);",
-    "  vec3 C=mix(vec3(0,-.1,0),v?vec3(.35*as,-1.3,0):vec3(.68*as,-.95,0),f)*2.68; float r=mix(v?.42:.74,v?1.12:1.56,f)*2.68*mix(.86,1.,e);",
-    "  float lon=mix(v?-95.:-80.,v?12.:32.,e)*.0174533, lat=mix(-.12,v?.14:.244,e);",
+    "  vec3 C=mix(vec3(0,-.1,0),v?vec3(.35*as,-1.3,0):vec3(.68*as,-.95,0),f)*2.68; float r=mix(v?.4:.66,v?1.12:1.56,f)*2.68*mix(.86,1.,e);",
+    "  float lon=mix(v?-34.:-14.,v?12.:32.,e)*.0174533, lat=mix(-.12,v?.14:.244,e);",
     "  vec3 col=vec3(.0118,.0235,.043);",
     "  vec2 g=(q+vec2(e*.7,-e*.18))*22.; vec2 id=floor(g); float s1=h3(vec3(id,1.)); vec2 of=(vec2(h3(vec3(id,2.)),h3(vec3(id,3.)))-.5)*.7;",
     "  vec2 dl=fract(g)-.5-of; float est=mix(5.,1.,P); col+=step(.93,s1)*smoothstep(.07,0.,length(dl*vec2(1./est,1.)))*(s1-.78)*4.;",
@@ -67,18 +67,13 @@
     "    sf+=(1.-smoothstep(-.16,.06,nl))*(vec3(1.,.68,.32)*ciu*(1.-nube*.72)*1.9+d*vec3(.05,.085,.16));",
     // borde de Fresnel: más azul y ancho donde da el Sol, cálido en el amanecer
     "    float fr=pow(1.-nv,3.2); sf+=vec3(.24,.56,1.)*fr*(smoothstep(-.35,.45,nl)*1.05+.07)+vec3(1.,.5,.22)*fr*exp(-pow((nl-.02)/.16,2.))*.2; col=sf; }",
-    "  else { float al=lim-1.; col+=vec3(.42,.74,1.)*exp(-al/.0085)*(sl*1.25+.05)+vec3(.12,.36,.95)*exp(-al/.042)*sl*.62+vec3(1.,.62,.3)*exp(-al/.0085)*pow(max(ps,0.),10.)*.7; }",
-    // Argos en órbita: sale de detrás del planeta y cruza por delante de la cámara
-    "  float w=mix(v?3.:3.75,v?.8:.55,mix(P,1.-pow(1.-P,2.),.35)); mat3 O=rx(v?-1.15:-.36); float ro2=r*(v?1.2:1.42);",
-    "  for(int i=0;i<44;i++){ float u=float(i)/44., wi=w+u*1.4; vec3 X=C+O*vec3(cos(wi)*ro2,0.,sin(wi)*ro2); vec3 L=X-ro; float z=dot(L,rd); if(z>0.&&z<tT){ float d2=length(L-rd*z); col+=vec3(1.,.72,.34)*.0006/(d2*d2+.0034)*pow(1.-u,2.)*(1.-P*.6); } }",
-    "  vec3 A=C+O*vec3(cos(w)*ro2,0.,sin(w)*ro2); mat3 G=rx(.55+P*.9)*ry(.8+P*2.6); vec3 o=(ro-A)*G, d=rd*G; float k=(v?.2:.3); o/=k; vec3 n,n2,n3b; float tA=1e5; vec3 mc=vec3(0),mn=vec3(0); float met=.3;",
-    "  float a1=caja(o,d,vec3(1.,.42,.9),n); if(a1<1e4){ vec3 p=o+d*a1; tA=a1; mn=n; vec2 bo=abs(p.xz)/vec2(1.,.9); float esq=step(.86,bo.x)*step(.86,bo.y);",
-    "    mc=vec3(.6,.64,.7); if(abs(n.x)>.5){ float ar=n3(p*7.); mc=vec3(.95,.62,.22)*(.4+ar); mn=normalize(n+(vec3(ar,n3(p*7.+9.),n3(p*7.+5.))-.5)*.9); met=1.; } if(n.y>.5&&max(bo.x,bo.y)<.88){ mc=mix(vec3(.02,.2,.1),vec3(.04,.045,.06),step(.6,n3(floor(p*7.)*1.7))); met=.15; } if(esq>.5) mc=vec3(.05,.32,.66); }",
-    "  float a2=caja(o,d,vec3(3.3,.03,.62),n2); if(a2<tA){ vec3 p=o+d*a2; tA=a2; mn=n2; vec2 ce=fract(p.xz*vec2(2.6,3.2)); float li=max(step(.95,ce.x),step(.94,ce.y)); mc=mix(vec3(.02,.05,.16)*(.8+.5*h3(floor(vec3(p.xz*vec2(2.6,3.2),1.)))),vec3(.4,.48,.6),li); met=1.; }",
-    "  float a3=caja(o-vec3(.4,0.,1.5),d,vec3(.05,.05,.7),n3b); if(a3<tA){ tA=a3; mn=n3b; mc=vec3(.85,.74,.55); met=.8; }",
-    "  if(tA<1e4&&tA*k<tT){ vec3 N=G*mn, K=normalize(vec3(.62,.6,.5)); float lu=max(dot(N,K),0.), es=pow(max(dot(reflect(rd,N),K),0.),22.); col=mc*(.1+1.25*lu)+mc*vec3(.3,.6,1.)*max(dot(N,normalize(C-A)),0.)*.9+vec3(.16,.34,.7)*pow(1.-abs(dot(N,rd)),3.)*.6+vec3(1.,.93,.82)*es*met*1.1; }",
-    // El Sol asoma por el borde: destello de lente que crece y se apaga con el fundido
-    "  vec2 sp=(C.xy+normalize(S.xy)*r*1.012)/2.68, ds=q-sp; float so=smoothstep(.12,.7,P), pico=so*(1.+1.5*exp(-pow((P-.66)/.13,2.))); float l2=dot(ds,ds);",
+    "  else { float al=lim-1.; col+=vec3(.42,.74,1.)*exp(-al/.0085)*(sl*1.25+.05)+vec3(.12,.36,.95)*exp(-al/.042)*sl*.62+vec3(1.,.62,.3)*exp(-al/.0085)*pow(max(ps,0.),10.)*.7;",
+    // corona: más intensa donde está el Sol, con rayos finos, y una estela que lo sigue por el borde
+    "    float an=atan(pl.y,pl.x), ce=max(dot(pl.xy,normalize(S.xy)),0.), ray=.62+.76*n3(vec3(pl.xy*5.,P*2.))*n3(vec3(pl.xy*17.,3.)); float co=ecl*smoothstep(0.,.12,P);",
+    "    col+=co*ray*(vec3(1.,.9,.76)*exp(-al/.03)*(.16+.9*pow(ce,3.))+vec3(.62,.74,1.)*exp(-al/.16)*(.07+.42*pow(ce,2.5)));",
+    "    float da=mod(an-fi,6.28318); col+=co*vec3(1.,.84,.6)*exp(-da*1.25)*exp(-al/.011)*1.5; }",
+    // El Sol: un punto que corre por el borde y estalla en destello al emerger (anillo de diamante)
+    "  vec2 sp=(C.xy+normalize(S.xy)*r*1.012)/2.68, ds=q-sp; float pico=smoothstep(.03,.2,P)*(.42+2.*exp(-pow((P-.7)/.13,2.))); float l2=dot(ds,ds);",
     "  col+=pico*(vec3(1.,.93,.8)*.012/(l2+.012)*.55+vec3(1.,.62,.3)*exp(-l2*7.)*.22+vec3(.45,.68,1.)*exp(-abs(ds.y)*70.)*exp(-abs(ds.x)*1.5)*.34);",
     // Bandas de cine que se abren al salir
     "  float ba=(v?.07:.13)*(1.-smoothstep(.5,.82,P)); col*=smoothstep(1.-ba,1.-ba-.004,abs(q.y));",

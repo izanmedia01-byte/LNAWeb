@@ -65,11 +65,20 @@ Reglas:
 - La barra es una cápsula con brillo arriba y a los lados, sombra interior y un reflejo en el borde que gira con el scroll.
 - `.lens` es la lente: se desliza y se estira hasta el enlace señalado, y vuelve a la página actual.
 - En Chrome y Edge los bordes **refractan de verdad** lo que hay detrás. Safari y Firefox no lo permiten todavía y muestran el mismo cristal con desenfoque.
-- Móvil: página anterior · página actual · página siguiente · idioma. Pulsar la página actual abre el menú completo.
+- El logo va siempre a la izquierda, en todas las páginas y tamaños.
+- Móvil: logo · página actual con flecha · idioma. Pulsar la página actual abre el menú con el resto.
+
+## Redes sociales
+
+Cada logotipo oficial va en su burbuja: `<a class="bubble liquid" href="…" aria-label="Nombre"><svg>…</svg></a>`, dentro de un `<div class="social">`. Un solo color (blanco). Los logotipos salen de simpleicons.org; para añadir otra red, copia una burbuja y cambia el enlace, el nombre y el `<svg>`.
+
+## Esfera térmica (Inicio)
+
+La Tierra de "Del calor al frío" se dibuja al final de `js/space-scene.js`. Los colores de calor están en la función `calor`. El satélite solo se arrastra con ratón; en pantallas táctiles el dedo desplaza la página. Elegir acabado aparece solo en ordenadores.
 
 ## Animación de entrada (`js/intro.js`)
 
-Solo en Inicio, 1 segundo. Sale al entrar directamente por primera vez y al recargar. No sale al llegar desde otra página de la web, con atrás/adelante ni con "reducir movimiento". La duración se cambia en `DURACION`.
+Un eclipse: la Tierra gira y el Sol recorre su borde hasta asomar. Solo en Inicio, 1 segundo. Sale al entrar directamente por primera vez y al recargar. No sale al llegar desde otra página de la web, con atrás/adelante ni con "reducir movimiento". La duración se cambia en `DURACION`.
 
 ## Animación
 
