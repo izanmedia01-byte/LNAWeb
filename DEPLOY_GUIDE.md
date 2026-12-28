@@ -10,6 +10,8 @@ Tiempo de trabajo: unos 15 minutos. Después, el dominio puede tardar desde minu
 
 La web antigua sigue visible hasta que hagas el paso 3, así que puedes ir con calma.
 
+**Dirección provisional:** con los pasos 1 y 2 (dejando vacío **Custom domain**) la web se ve en <https://izanmedia01-byte.github.io/LNAWeb/>. Cuando quieras usar tu dominio, escríbelo en **Custom domain** y sigue con el paso 3.
+
 ---
 
 ## Paso 1 · Que los archivos estén en la rama `main`
@@ -110,4 +112,4 @@ Todo se puede hacer desde la web de GitHub. Cada cambio se publica solo en uno o
 | La web sale sin colores ni diseño | Comprueba que las carpetas `css`, `js` y `assets` están en el repositorio |
 | Aviso de "sitio no seguro" | Falta el certificado: espera y marca **Enforce HTTPS** (paso 4) |
 
-**Archivo `CNAME`:** le dice a GitHub cuál es tu dominio. Ya está creado en la raíz del repositorio. No lo borres.
+**Archivo `CNAME`:** le dice a GitHub cuál es tu dominio. Ahora no está, a propósito, para que funcione la dirección provisional. GitHub lo crea solo cuando escribes el dominio en **Settings → Pages → Custom domain**. Después, no lo borres.
