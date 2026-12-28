@@ -260,6 +260,7 @@ html:lang(de) :is(h1, h2, h3), html:lang(nl) :is(h1, h2, h3) { hyphens: auto; hy
 .nav__bar { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; height: 4.1rem; padding: 0 .5rem 0 .4rem; border-radius: 99px; }
 .logo { display: block; flex: none; border-radius: 50%; }
 .logo img { width: auto; height: 3.4rem; object-fit: contain; }
+.nav__bar .logo { display: flex; align-items: center; gap: .7rem; border-radius: 99px; color: var(--white); font-weight: 500; font-size: 1.1rem; white-space: nowrap; text-decoration: none; }
 .nav__links { position: relative; display: flex; align-items: center; }
 .nav__links { margin-left: auto; }
 .nav__links a, .nav__cur {
@@ -798,4 +799,16 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
   .sheet--lang button { gap: .55rem; padding: 0 .6rem; font-size: 1rem; }
   .part__card .h1 { font-size: 1.25rem; }
   .direct dd { font-size: .95rem; }
+}
+
+/* Teléfonos: nombre junto al logo */
+@media (max-width: 430px) {
+  .nav__bar .logo { gap: .5rem; font-size: .95rem; line-height: 1.1; }
+  .nav__bar .logo span { width: min-content; white-space: normal; } /* LNA / Space, en dos líneas */
+}
+/* Móviles muy estrechos: barra más compacta */
+@media (max-width: 350px) {
+  .nav__bar .logo { gap: .35rem; font-size: .85rem; }
+  .nav__bar .logo img { height: 2.7rem; }
+  .nav__cur { padding: 0 .5rem 0 .6rem; font-size: .86rem; }
 }
