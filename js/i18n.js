@@ -3737,16 +3737,16 @@
       zh: "发送留言"
     },
     "form.note": {
-      es: "Usaremos tus datos solo para responderte.",
-      en: "We will only use your details to reply to you.",
-      va: "Usarem les teues dades només per a respondre't.",
-      fr: "Nous n'utiliserons vos données que pour vous répondre.",
-      nl: "We gebruiken je gegevens alleen om te antwoorden.",
-      de: "Wir verwenden deine Daten nur, um dir zu antworten.",
-      it: "Useremo i tuoi dati solo per risponderti.",
-      pt: "Usaremos os seus dados apenas para lhe responder.",
-      ja: "いただいた情報は返信のためだけに使用します。",
-      zh: "您的信息仅用于回复您。"
+      es: "Usaremos tus datos solo para responderte. El mensaje se envía mediante FormSubmit.",
+      en: "We will only use your details to reply to you. The message is sent through FormSubmit.",
+      va: "Usarem les teues dades només per a respondre't. El missatge s'envia mitjançant FormSubmit.",
+      fr: "Nous n'utiliserons vos données que pour vous répondre. Le message est envoyé via FormSubmit.",
+      nl: "We gebruiken je gegevens alleen om te antwoorden. Het bericht wordt via FormSubmit verstuurd.",
+      de: "Wir verwenden deine Daten nur, um dir zu antworten. Die Nachricht wird über FormSubmit gesendet.",
+      it: "Useremo i tuoi dati solo per risponderti. Il messaggio viene inviato tramite FormSubmit.",
+      pt: "Usaremos os seus dados apenas para lhe responder. A mensagem é enviada através do FormSubmit.",
+      ja: "いただいた情報は返信のためだけに使用します。メッセージはFormSubmitを通じて送信されます。",
+      zh: "您的信息仅用于回复您。留言通过 FormSubmit 发送。"
     },
     "form.e.name": {
       es: "Escribe tu nombre.",
