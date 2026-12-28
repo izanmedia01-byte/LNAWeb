@@ -582,6 +582,13 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
 .article .slot { height: auto; aspect-ratio: 3 / 2; margin-block: 2.5rem; border-radius: var(--r-l); }
 .article + .trioF { margin-top: 3.5rem; }
 .article .copy { font-size: 1.15rem; line-height: 1.75; }
+.article .copy + .h2 { margin: 2.2rem 0 1rem; }
+.article .slot:has(+ .pie) { margin-bottom: .9rem; }
+.article .pie { margin-bottom: 2.2rem; color: var(--muted); font-size: 1rem; }
+.article__ig { margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--glass-line); }
+.article__ig .btn { margin-top: 1rem; gap: .6rem; }
+.article__ig svg { width: 1.25em; height: 1.25em; }
+.article .hero-title { overflow-wrap: anywhere; }
 .more .ncards { margin-top: 2rem; }
 .shot.shot--wide .slot img { object-position: 50% 82%; }
 .shot.shot--wide .slot img[src*="stand-vilaciencia"] { object-position: 50% 18%; }
@@ -811,4 +818,11 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
   .nav__bar .logo { gap: .35rem; font-size: .85rem; }
   .nav__bar .logo img { height: 2.7rem; }
   .nav__cur { padding: 0 .5rem 0 .6rem; font-size: .86rem; }
+}
+
+/* Noticias en el móvil: las fotos, a lo ancho, para que el pie no las tape */
+@media (max-width: 480px) {
+  .trioF[class] { grid-template-columns: minmax(0, 1fr); }
+  .trioF[class] figcaption { padding: 2rem .9rem .7rem; font-size: .9rem; }
+  .trioF[class] > .slot { grid-column: auto; width: 100%; height: auto; aspect-ratio: 3 / 2; }
 }
