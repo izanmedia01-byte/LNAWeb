@@ -34,10 +34,11 @@
   <!-- Las fuentes se cargan sin bloquear la página -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&amp;family=Michroma&amp;family=Saira:wght@300..600&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&amp;family=Michroma&amp;family=Saira:wght@300..600&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="../css/styles.css?v=3423678b">
+  <link rel="stylesheet" href="../css/styles.css?v=9d482b38">
   <script src="../js/i18n.js?v=47eed895"></script>
-  <script src="../js/main.js?v=25dd4ee4" defer blocking="render"></script>
+  <script src="../js/main.js?v=ec316e1a" defer blocking="render"></script>
   <script src="../js/space-scene.js?v=9d61f6ae" defer></script>
+  <script src="../js/cursor.js?v=43df8b10" defer></script>
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -137,8 +138,7 @@
   </header>
 
   <main id="main">
-    <!-- PLANTILLA DE NOTICIA. Para crear otra: duplica este archivo, cambia "news.argos2" por tu clave nueva
-         (añade sus textos en js/i18n.js) y actualiza <title>, descripción y direcciones de la cabecera. -->
+    <!-- Para publicar otra noticia: noticias/COMO_PUBLICAR_NOTICIAS.md -->
     <article class="section" style="padding-top:10.5rem">
       <div class="wrap">
         <div class="article">
@@ -161,9 +161,9 @@
         </div>
         <!-- MÁS FOTOS de la noticia -->
         <div class="trioF trioF--3">
-          <figure class="slot"><img src="../assets/img/galeria/mini/presentacion-micro.webp" width="1536" height="2048" alt="Presentación de Argos 2.0" data-i18n-attr="alt:img.presentacion-micro" loading="lazy" decoding="async"><figcaption><span data-i18n="img.presentacion-micro">Presentación de Argos 2.0</span></figcaption></figure>
-          <figure class="slot"><img src="../assets/img/galeria/mini/presentacion-publico.webp" width="1536" height="2048" alt="El público, de cerca" data-i18n-attr="alt:img.presentacion-publico" loading="lazy" decoding="async"><figcaption><span data-i18n="img.presentacion-publico">El público, de cerca</span></figcaption></figure>
-          <figure class="slot"><img src="../assets/img/galeria/mini/presentacion-web.webp" width="1536" height="2048" alt="Así lo contamos en redes" data-i18n-attr="alt:img.presentacion-web" loading="lazy" decoding="async"><figcaption><span data-i18n="img.presentacion-web">Así lo contamos en redes</span></figcaption></figure>
+          <figure class="slot"><img src="../assets/img/galeria/mini/presentacion-micro.webp" width="1536" height="2048" alt="Presentación de Argos 2.0" data-i18n-attr="alt:img.presentacion-micro" loading="lazy" decoding="async" data-full="../assets/img/galeria/presentacion-micro.jpg"><figcaption><span data-i18n="img.presentacion-micro">Presentación de Argos 2.0</span></figcaption></figure>
+          <figure class="slot"><img src="../assets/img/galeria/mini/presentacion-publico.webp" width="1536" height="2048" alt="El público, de cerca" data-i18n-attr="alt:img.presentacion-publico" loading="lazy" decoding="async" data-full="../assets/img/galeria/presentacion-publico.jpg"><figcaption><span data-i18n="img.presentacion-publico">El público, de cerca</span></figcaption></figure>
+          <figure class="slot"><img src="../assets/img/galeria/mini/presentacion-web.webp" width="1536" height="2048" alt="Así lo contamos en redes" data-i18n-attr="alt:img.presentacion-web" loading="lazy" decoding="async" data-full="../assets/img/galeria/presentacion-web.jpg"><figcaption><span data-i18n="img.presentacion-web">Así lo contamos en redes</span></figcaption></figure>
         </div>
         <div class="more">
           <h2 class="h1" style="padding-top:3.5rem" data-i18n="news.more">Más novedades</h2>

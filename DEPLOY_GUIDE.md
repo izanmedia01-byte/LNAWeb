@@ -107,11 +107,11 @@ Con el dominio ya conectado:
 2. En **Sitemaps**, envía `https://www.lnaspace.com/sitemap.xml`.
 3. Si WhatsApp o LinkedIn muestran una imagen antigua, pasa el enlace por <https://developers.facebook.com/tools/debug/> o <https://www.linkedin.com/post-inspector/> para refrescarla.
 
-Al añadir una noticia, añade también su dirección a `sitemap.xml`.
+Al publicar una noticia con `herramientas/publicar_noticia.py`, su dirección se añade sola a `sitemap.xml`.
 
 ## Cambiar cosas más adelante
 
-> Las páginas piden los estilos y programas con un número de versión, por ejemplo `styles.css?v=10ee0d2c`. Si editas a mano un archivo de `css/` o `js/`, los visitantes habituales pueden tardar unos 10 minutos en verlo. Para que sea inmediato, cambia ese número en los HTML.
+> Las páginas piden los estilos y programas con un número de versión, por ejemplo `styles.css?v=10ee0d2c`. Si editas a mano un archivo de `css/` o `js/`, los visitantes habituales pueden tardar unos 10 minutos en verlo. Para que sea inmediato, ejecuta `python3 herramientas/publicar_noticia.py --versiones` o pídeselo a Claude.
 
 Todo se puede hacer desde la web de GitHub. Cada cambio se publica solo en uno o dos minutos.
 

@@ -1,5 +1,7 @@
 # LNA Space · Guía de estilo
 
+Guía breve para el día a día. La referencia técnica completa está en `LNA_DESIGN_SYSTEM.md`.
+
 ## La idea
 
 Argos mide dos cosas: **luz** y **temperatura**. Toda la web sale de ahí.
@@ -122,6 +124,9 @@ js/i18n.js            TODOS los textos, en los 10 idiomas
 js/main.js            interacción
 js/intro.js           animación de entrada de Inicio
 js/space-scene.js     escenas 3D
+js/cursor.js          cursor espacial (solo ordenador)
+herramientas/         publicar una noticia y revisar la web
+.claude/skills/       instrucciones de estilo y de noticias para Claude
 assets/img/           logotipo, imagen para redes, galeria/, equipo/ y colaboradores/
 assets/textures/      texturas de la Tierra
 assets/video/         vídeos propios
@@ -146,21 +151,21 @@ Abre `js/i18n.js`, busca la frase y edítala en cada idioma. No hace falta tocar
 - Titulares: 8 palabras como máximo. Subtítulo: una frase corta.
 - Tarjetas: un dato y hasta 15 palabras. Los detalles van en la noticia.
 
+## Cursor espacial
+
+Estrella con halo y estela, solo en ordenador con ratón (`js/cursor.js` y la sección 17 de `css/styles.css`). Para quitarlo, borra la línea de `cursor.js` de cada página.
+
 ## Destellos
 
 Todas las páginas tienen estrellas que brillan un momento en un punto al azar, se apagan y reaparecen en otro. La cantidad se cambia en `js/space-scene.js`, en `crearDestellos` (menos en móvil para no gastar batería).
 
 ## Añadir una noticia
 
-1. Duplica un archivo de `noticias/` y ponle un nombre corto con guiones, por ejemplo `nuevo-viaje.html`.
-2. En `js/i18n.js`, copia un grupo de claves `news.…`, cámbiale el nombre y escribe los textos en los diez idiomas (el que falte saldrá en español).
-3. En el archivo nuevo, cambia las claves, las fotos y los datos de la cabecera.
-4. En `galeria.html`, copia un bloque `<article class="ncard">` y cambia la foto, el enlace y las claves. Haz lo mismo en `index.html` si es de lo último.
-5. Añade la dirección a `sitemap.xml`.
+Mira `noticias/COMO_PUBLICAR_NOTICIAS.md`: basta con enviar el texto y las fotos a Claude.
 
-## Botón de descarga de la galería
+## Botón de descarga
 
-Aparece solo en cada foto real. Descarga el mismo archivo que se ve; para ofrecer uno más grande, añade `data-full="ruta/de/la/foto-grande.jpg"` a la `<img>`.
+Aparece solo en cada foto de la galería y de las noticias. Descarga el mismo archivo que se ve; para ofrecer uno más grande, añade `data-full="ruta/de/la/foto-grande.jpg"` a la `<img>`.
 
 ## Perfiles del equipo
 

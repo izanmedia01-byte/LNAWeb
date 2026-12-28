@@ -34,10 +34,11 @@
   <!-- Las fuentes se cargan sin bloquear la página -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&amp;family=Michroma&amp;family=Saira:wght@300..600&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&amp;family=Michroma&amp;family=Saira:wght@300..600&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="../css/styles.css?v=3423678b">
+  <link rel="stylesheet" href="../css/styles.css?v=9d482b38">
   <script src="../js/i18n.js?v=47eed895"></script>
-  <script src="../js/main.js?v=25dd4ee4" defer blocking="render"></script>
+  <script src="../js/main.js?v=ec316e1a" defer blocking="render"></script>
   <script src="../js/space-scene.js?v=9d61f6ae" defer></script>
+  <script src="../js/cursor.js?v=43df8b10" defer></script>
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -136,8 +137,7 @@
   </header>
 
   <main id="main">
-    <!-- PLANTILLA DE NOTICIA. Para crear otra: duplica este archivo, cambia "news.horizontes" por tu clave nueva
-         (añade sus textos en js/i18n.js) y actualiza <title>, descripción y direcciones de la cabecera. -->
+    <!-- Para publicar otra noticia: noticias/COMO_PUBLICAR_NOTICIAS.md -->
     <article class="section" style="padding-top:10.5rem">
       <div class="wrap">
         <div class="article">
@@ -162,8 +162,8 @@
         </div>
         <!-- MÁS FOTOS de la noticia -->
         <div class="trioF trioF--2">
-          <figure class="slot"><img src="../assets/img/galeria/mini/presentacion-auditorio.webp" width="2048" height="1536" alt="Salón de actos lleno" data-i18n-attr="alt:img.presentacion-auditorio" loading="lazy" decoding="async"><figcaption><span data-i18n="pie.presentacion-auditorio">Presentación al profesorado del centro</span></figcaption></figure>
-          <figure class="slot"><img src="../assets/img/galeria/mini/diseno-cad.webp" width="771" height="495" alt="Diseño 3D de la caja" data-i18n-attr="alt:img.diseno-cad" loading="lazy" decoding="async"><figcaption><span data-i18n="pie.diseno-cad">Rediseño de Argos</span></figcaption></figure>
+          <figure class="slot"><img src="../assets/img/galeria/mini/presentacion-auditorio.webp" width="2048" height="1536" alt="Salón de actos lleno" data-i18n-attr="alt:img.presentacion-auditorio" loading="lazy" decoding="async" data-full="../assets/img/galeria/presentacion-auditorio.jpg"><figcaption><span data-i18n="pie.presentacion-auditorio">Presentación al profesorado del centro</span></figcaption></figure>
+          <figure class="slot"><img src="../assets/img/galeria/mini/diseno-cad.webp" width="771" height="495" alt="Diseño 3D de la caja" data-i18n-attr="alt:img.diseno-cad" loading="lazy" decoding="async" data-full="../assets/img/galeria/diseno-cad.jpg"><figcaption><span data-i18n="pie.diseno-cad">Rediseño de Argos</span></figcaption></figure>
         </div>
         <div class="more">
           <h2 class="h1" style="padding-top:3.5rem" data-i18n="news.more">Más novedades</h2>

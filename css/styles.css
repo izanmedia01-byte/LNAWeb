@@ -3,6 +3,7 @@
    1 Variables · 2 Base · 3 Tipografía · 4 Fondo 3D · 5 Liquid Glass
    6 Botones · 7 Navegación · 8 Inicio · 9 Argos · 10 Misión y equipo · 11 Novedades y galería
    12 Contacto · 13 Error 404 · 14 Footer · 15 Animación · 16 Responsive
+   17 Cursor espacial
    ========================================================================== */
 
 /* 1 · VARIABLES ----------------------------------------------------------- */
@@ -554,17 +555,24 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
 .lead > div > * + * { margin-top: 1.2rem; }
 .lead h3 { font-weight: 400; font-size: clamp(1.4rem, 1rem + 1.7vw, 2.4rem); line-height: 1.28; }
 .lead img { width: 100%; height: auto; transition: transform 1.1s var(--ease); }
+.lead img.lead__foto { aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-m); }
 .lead:hover img { transform: scale(1.04) rotate(-1.2deg); }
 .lead h3 a, .ncard a { color: inherit; text-decoration: none; }
 /* Toda la tarjeta es pulsable, pero el enlace real es el titular */
 .lead h3 a::after, .ncard a::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .ncards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.1rem; }
 .ncard { grid-column: span 4; display: flex; flex-direction: column; border-radius: var(--r-l); overflow: hidden; }
-.ncards--7 { margin-top: 1.1rem; }
-.ncards--7 .ncard:nth-child(n+4) { grid-column: span 3; }
+/* Lista de novedades: filas de 3 y de 4 que siempre quedan completas, haya las noticias que haya */
+.ncards--lista { margin-top: 1.1rem; }
+@media (min-width: 861px) {
+  .ncards--lista:has(> :nth-child(4n):last-child) > .ncard,
+  .ncards--lista:has(> :nth-child(4n+3):last-child) > .ncard:nth-child(n+4),
+  .ncards--lista:has(> :nth-child(4n+2):last-child) > .ncard:nth-child(n+7),
+  .ncards--lista:has(> :nth-child(4n+1):last-child) > .ncard:nth-child(n+10) { grid-column: span 3; }
+}
 .ncard .slot { height: auto; aspect-ratio: 4 / 3; border-radius: 0; }
-.ncard > div:last-child { padding: 1.3rem 1.5rem 1.7rem; }
-.ncard .h2 { margin-top: .6rem; font-size: 1.12rem; line-height: 1.45; transition: color .3s; }
+.ncard > div:last-child { min-width: 0; padding: 1.3rem 1.5rem 1.7rem; }
+.ncard .h2 { overflow-wrap: anywhere; margin-top: .6rem; font-size: 1.12rem; line-height: 1.45; transition: color .3s; }
 .ncard:hover .h2 { color: var(--sun); }
 .ncard:hover img { transform: scale(1.05); }
 .head--row { max-width: none; display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; }
@@ -595,6 +603,9 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
 .shot.shot--wide .slot img[src*="stand-vilaciencia"] { object-position: 50% 18%; }
 .more { margin-top: 5rem; border-top: 1px solid var(--glass-line); }
 .save { position: absolute; z-index: 3; right: 1rem; top: 1rem; display: inline-flex; align-items: center; gap: .55rem; height: 2.9rem; padding: 0 1.1rem 0 .95rem; border-radius: 99px; color: var(--white); text-decoration: none; font-size: 1rem; background: rgba(8, 14, 24, .55); -webkit-backdrop-filter: blur(12px) saturate(170%); backdrop-filter: blur(12px) saturate(170%); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .55), 0 8px 20px -8px rgba(0, 0, 0, .7); transition: background-color .3s, color .3s; }
+/* En las noticias, la descarga es solo el icono para no tapar la foto */
+.slot > .save { width: 2.9rem; padding: 0; justify-content: center; }
+.slot > .save span { display: none; }
 .save:hover { background: var(--white); color: var(--void); }
 .save svg { width: 1.05rem; }
 
@@ -604,6 +615,9 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
 .shot--xl { grid-column: span 8; grid-row: span 2; }
 .shot--tall { grid-row: span 2; }
 .shot--wide { grid-column: span 8; }
+/* Fotos que añade herramientas/publicar_noticia.py: siempre completan la fila */
+.shot--half { grid-column: span 6; grid-row: span 2; }
+.shot--full { grid-column: span 12; grid-row: span 2; }
 .shot.is-out { opacity: 0; transform: scale(.96); }
 .shot figcaption { position: absolute; z-index: 1; inset: auto 0 0; padding: 4rem 1.4rem 1.2rem; background: linear-gradient(transparent, rgba(3, 6, 11, .94) 62%); pointer-events: none; }
 .shot figcaption .h2 { font-size: 1.05rem; }
@@ -730,7 +744,8 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
   .part__card { width: 100%; }
   .bento { grid-auto-rows: 14rem; }
   .shot, .shot--tall { grid-column: span 6; }
-  .shot--xl, .shot--wide { grid-column: span 12; }
+  .shot--xl, .shot--wide, .shot--full { grid-column: span 12; }
+  .shot--half { grid-column: span 6; grid-row: span 1; }
 }
 
 /* Galería filtrada: todas las fotos iguales y, si hace falta, la primera más ancha */
@@ -753,7 +768,7 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
   .metrics { grid-template-columns: 1fr 1fr; gap: .8rem; }
   .metric--big { grid-column: span 2; }
   .ncards { gap: .8rem; }
-  .ncard, .ncards--7 .ncard:nth-child(n+4) { grid-column: span 6; }
+  .ncard { grid-column: span 6; }
   .trioF, .trioF--4 { grid-template-columns: 1fr 1fr; gap: .8rem; }
   .split--rev > :first-child { order: 0; }
   /* Zona táctil mínima de 44 px también en los enlaces de texto */
@@ -775,7 +790,7 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
   .save { right: .5rem; top: .5rem; width: 44px; height: 44px; padding: 0; justify-content: center; }
   .save span { display: none; }
   /* Novedades: una grande y el resto en filas compactas */
-  .ncard, .ncards--7 .ncard:nth-child(n+4) { grid-column: span 12; flex-direction: row; align-items: center; border-radius: 22px; }
+  .ncard { grid-column: span 12; flex-direction: row; align-items: center; border-radius: 22px; }
   .ncard .slot { width: 7.2rem; flex: none; aspect-ratio: 1; }
   .ncard > div:last-child { padding: .9rem 1.1rem; }
   .ncard .h2 { font-size: .98rem; margin-top: .35rem; }
@@ -817,7 +832,7 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
 /* Móviles muy estrechos: barra más compacta */
 @media (max-width: 350px) {
   .nav__bar .logo { gap: .35rem; font-size: .85rem; }
-  .nav__bar .logo img { height: 2.7rem; }
+  .nav__bar .logo img { height: 2.75rem; }
   .nav__cur { padding: 0 .5rem 0 .6rem; font-size: .86rem; }
 }
 
@@ -826,4 +841,38 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
   .trioF[class] { grid-template-columns: minmax(0, 1fr); }
   .trioF[class] figcaption { padding: 2rem .9rem .7rem; font-size: .9rem; }
   .trioF[class] > .slot { grid-column: auto; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+}
+
+/* 17 · CURSOR ESPACIAL ------------------------------------------------------ */
+/* Solo ordenador con ratón. Lo mueve js/cursor.js; aquí están los colores, tamaños y reacciones. */
+.cursor { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor {
+    display: block; position: fixed; inset: 0; z-index: 200; width: auto; height: auto; margin: 0; padding: 0; border: 0; overflow: hidden;
+    background: none; pointer-events: none; contain: strict; opacity: 0; transition: opacity .25s;
+  }
+  .cursor i { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+  .cursor__estrella svg { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; max-width: none; overflow: visible; transition: transform .45s var(--ease); }
+  .cursor__estrella path { fill: #fff; stroke: rgba(3, 6, 11, .6); stroke-width: 1.2; paint-order: stroke; transition: fill .25s; }
+  .cursor__halo b { position: absolute; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%; opacity: .55; transform: scale(.62); transition: transform .5s var(--ease), opacity .35s; background: radial-gradient(circle, rgba(160, 205, 255, .55), rgba(108, 214, 255, .16) 38%, transparent 68%); }
+  .cursor__halo b::after { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .35s; background: radial-gradient(circle, rgba(255, 214, 150, .6), rgba(255, 182, 80, .24) 38%, transparent 68%); }
+  .cursor__cola::after { content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; opacity: 0; transition: opacity .3s; background: radial-gradient(circle, #fff, rgba(108, 214, 255, .7) 45%, transparent 72%); }
+  .cursor__cola + .cursor__cola::after { transform: scale(.75); }
+  .cursor__cola + .cursor__cola + .cursor__cola::after { transform: scale(.5); }
+  .cursor.is-viva .cursor__cola::after { opacity: .75; }
+  /* Reacciones: cristal (cian, más brillo) · enlace o botón (gira y el halo crece en ámbar) · al pulsar (se contrae) */
+  .cursor.is-cristal .cursor__halo b { opacity: .85; transform: scale(.8); }
+  .cursor.is-pulsable .cursor__halo b { opacity: .95; transform: scale(1.1); }
+  .cursor.is-claro .cursor__halo b { opacity: .5; }
+  .cursor.is-pulsable .cursor__halo b::after { opacity: 1; }
+  .cursor.is-pulsable .cursor__estrella svg { transform: rotate(45deg) scale(.86); } /* más pequeña para no tapar el texto; crece el halo */
+  .cursor.is-claro path { fill: var(--void); stroke: rgba(255, 255, 255, .7); }
+  .cursor.is-abajo .cursor__estrella svg { transform: rotate(45deg) scale(.62); }
+  .cursor.is-abajo .cursor__halo b { transform: scale(.5); }
+  .con-cursor .cursor { opacity: 1; }
+  .con-cursor, .con-cursor * { cursor: none !important; }
+  /* Al escribir vuelve la barra de texto, y sin "popover" las ventanas usan el cursor normal */
+  .cursor-texto .cursor, .cursor-modal .cursor { opacity: 0; }
+  .cursor-texto :is(input, textarea) { cursor: text !important; }
+  .cursor-modal, .cursor-modal * { cursor: auto !important; }
 }

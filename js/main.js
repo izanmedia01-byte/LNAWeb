@@ -323,6 +323,22 @@
     ir(tabs.findIndex(function (b) { return b.getAttribute("aria-selected") === "true"; }));
   })();
 
+  /* ---------- Botón de descarga: en cada foto de la galería y de las noticias ---------- */
+  function botonDescarga(donde, archivo, nombre) {
+    var baja = document.createElement("a");
+    baja.className = "save"; baja.href = archivo; baja.download = "LNA-Space-" + archivo.split("/").pop();
+    baja.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span></span>';
+    function rotular() {
+      $("span", baja).textContent = baja.title = t("pics.save");
+      baja.setAttribute("aria-label", t("pics.save") + ": " + nombre());
+    }
+    rotular(); alCambiarIdioma(rotular);
+    donde.appendChild(baja);
+  }
+  $$(".article .slot > img, .article + .trioF .slot > img").forEach(function (img) {
+    botonDescarga(img.parentNode, img.dataset.full || img.getAttribute("src"), function () { return img.alt; });
+  });
+
   /* ---------- Galería: filtros y visor ---------- */
   var filtros = $$("[data-filter]");
   if (filtros.length) (function () {
@@ -355,17 +371,13 @@
       var img = $(".slot > img", s);
       if (!img) return;
       var titulo = $("figcaption .h2", s), archivo = img.dataset.full || img.getAttribute("src");
-      var baja = document.createElement("a"), b = document.createElement("button");
-      baja.className = "save"; baja.href = archivo; baja.download = "LNA-Space-" + archivo.split("/").pop();
-      baja.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span></span>';
+      var b = document.createElement("button");
       b.type = "button"; b.className = "zoom";
       function rotular() {
-        $("span", baja).textContent = t("pics.save");
-        baja.setAttribute("aria-label", t("pics.save") + ": " + titulo.textContent);
         b.setAttribute("aria-label", t("gal.zoom") + ": " + titulo.textContent);
       }
       rotular(); alCambiarIdioma(rotular);
-      s.appendChild(b); s.appendChild(baja);
+      s.appendChild(b); botonDescarga(s, archivo, function () { return titulo.textContent; });
       if (visor && visor.showModal) b.addEventListener("click", function () {
         $("img", visor).src = archivo; $("img", visor).alt = img.alt;
         $("p", visor).textContent = titulo.textContent;
