@@ -67,6 +67,8 @@ Reglas:
 - `.lens` es la lente: se desliza y se estira hasta el enlace señalado, y vuelve a la página actual.
 - En Chrome y Edge los bordes **refractan de verdad** lo que hay detrás. Safari y Firefox no lo permiten todavía y muestran el mismo cristal con desenfoque.
 - El logo va siempre a la izquierda, en todas las páginas y tamaños.
+- Archivos del logo, en `assets/img/`: `logo-lna-space.png` (original, 950 px, fondo transparente), `logo-lna-space.webp` (el que carga la web), `favicon-*.png` (pestaña), `apple-touch-icon.png` (pantalla de inicio) y `og-image.jpg` (1200 × 630, al compartir enlaces).
+- El círculo no se recorta, no se deforma y no se le quita el borde blanco.
 - Idioma: un botón con el código (ES, FR, JA…) abre un desplegable de cristal con los diez idiomas. La lista sale de `IDIOMAS`, en `js/i18n.js`.
 - Móvil: logo · página actual con flecha · idioma. Pulsar la página actual abre el menú con el resto.
 
