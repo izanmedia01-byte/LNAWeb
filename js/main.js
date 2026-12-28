@@ -12,8 +12,7 @@
   var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var alCambiarIdioma = function (f) { document.addEventListener("lna:idioma", f); };
   function numero(n, dec) {
-    var l = window.LNA.idioma() === "en" ? "en-GB" : "es-ES";
-    return n.toLocaleString(l, { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+    return n.toLocaleString(window.LNA.region(), { useGrouping: false, minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
   }
 
   /* La animación de entrada solo sale si aún no se ha visitado ninguna página */
@@ -57,7 +56,7 @@
   }
 
   /* ---------- Navegación: la lente se desliza y se estira entre enlaces ---------- */
-  var barra = $(".nav__bar"), hoja = $(".sheet"), botonMenu = $(".nav__cur"), lang = $(".lang");
+  var barra = $(".nav__bar"), hoja = $(".sheet"), botonMenu = $(".nav__cur"), lang = $(".lang"), panel = $(".sheet--lang");
   if (barra) (function () {
     var lBarra = refracta && crearLente("lente-barra"), lMovil = refracta && crearLente("lente-movil");
     if (refracta) document.documentElement.classList.add("refracta");
@@ -123,15 +122,21 @@
     /* Móvil: pulsar la página actual despliega el menú completo */
     function menu(abrir) {
       hoja.classList.toggle("is-open", abrir); botonMenu.setAttribute("aria-expanded", String(abrir));
-      if (abrir) lang.classList.remove("is-open");
+      if (abrir) idiomas(false);
+    }
+    /* Desplegable de idiomas, igual en ordenador y en móvil */
+    function idiomas(abrir) {
+      panel.classList.toggle("is-open", abrir); lang.setAttribute("aria-expanded", String(abrir));
+      if (abrir) menu(false);
     }
     botonMenu.addEventListener("click", function () { menu(botonMenu.getAttribute("aria-expanded") !== "true"); });
-    /* Móvil: el idioma muestra solo el actual y se abre al tocarlo */
-    lang.addEventListener("click", function () { lang.classList.toggle("is-open"); menu(false); });
-    document.addEventListener("click", function (e) { if (!e.target.closest(".nav")) { menu(false); lang.classList.remove("is-open"); } });
+    lang.addEventListener("click", function () { idiomas(lang.getAttribute("aria-expanded") !== "true"); });
+    panel.addEventListener("click", function (e) { if (e.target.closest("[data-lang]")) { idiomas(false); lang.focus({ preventScroll: true }); } });
+    panel.addEventListener("focusout", function (e) { if (e.relatedTarget && e.relatedTarget !== lang && !panel.contains(e.relatedTarget)) idiomas(false); });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".nav")) { menu(false); idiomas(false); } });
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
-      lang.classList.remove("is-open");
+      if (panel.classList.contains("is-open")) { idiomas(false); lang.focus(); }
       if (hoja.classList.contains("is-open")) { menu(false); botonMenu.focus(); }
     });
 
@@ -213,7 +218,7 @@
       var ra = Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam)) / rad;
       var gmst = (280.46062 + 360.98564737 * n) % 360;
       var lon = ((ra - gmst) % 360 + 540) % 360 - 180;
-      var oeste = window.LNA.idioma() === "en" ? "W" : "O";
+      var oeste = /^(en|nl|de|ja|zh)$/.test(window.LNA.idioma()) ? "W" : "O";
       solEl.textContent = numero(Math.abs(dec), 2) + "° " + (dec >= 0 ? "N" : "S") + "  " + numero(Math.abs(lon), 2) + "° " + (lon >= 0 ? "E" : oeste);
     };
     pintarSol(); setInterval(pintarSol, 5000); alCambiarIdioma(pintarSol);
@@ -255,7 +260,7 @@
       pt.setAttribute("cx", x(fase)); pt.setAttribute("cy", y(T));
       $("#sim-temp").textContent = numero(Math.round(T)).replace("-", "−") + " °C";
       $("#sim-light").textContent = numero(osc ? 0 : 1361) + " W/m²";
-      $("#sim-state").textContent = t("sim.minute") + " " + Math.floor(fase * PERIODO) + " · " + t(osc ? "sim.night" : "sim.day");
+      $("#sim-state").textContent = t("sim.minute").replace("{n}", Math.floor(fase * PERIODO)) + " · " + t(osc ? "sim.night" : "sim.day");
       rango.value = Math.round(fase * 1000);
       rango.setAttribute("aria-valuetext", $("#sim-state").textContent + ", " + $("#sim-temp").textContent);
     }

@@ -66,6 +66,7 @@ Reglas:
 - `.lens` es la lente: se desliza y se estira hasta el enlace señalado, y vuelve a la página actual.
 - En Chrome y Edge los bordes **refractan de verdad** lo que hay detrás. Safari y Firefox no lo permiten todavía y muestran el mismo cristal con desenfoque.
 - El logo va siempre a la izquierda, en todas las páginas y tamaños.
+- Idioma: un botón con el código (ES, FR, JA…) abre un desplegable de cristal con los diez idiomas. La lista sale de `IDIOMAS`, en `js/i18n.js`.
 - Móvil: logo · página actual con flecha · idioma. Pulsar la página actual abre el menú con el resto.
 
 ## Redes sociales
@@ -114,7 +115,7 @@ index.html  argos.html  mision.html  galeria.html  contacto.html  404.html
 noticias/             una página por noticia
 CNAME                 dominio propio
 css/styles.css        sistema de diseño
-js/i18n.js            TODOS los textos, en los 3 idiomas
+js/i18n.js            TODOS los textos, en los 10 idiomas
 js/main.js            interacción
 js/intro.js           animación de entrada de Inicio
 js/space-scene.js     escenas 3D
@@ -125,7 +126,7 @@ assets/video/         vídeos propios
 
 ## Cambiar un texto
 
-Abre `js/i18n.js`, busca la frase y edítala en los tres idiomas. No hace falta tocar el HTML: lo que hay ahí es la copia en español que leen los buscadores.
+Abre `js/i18n.js`, busca la frase y edítala en cada idioma. No hace falta tocar el HTML: lo que hay ahí es la copia en español que leen los buscadores.
 
 ## Fotos
 
@@ -149,7 +150,7 @@ Todas las páginas tienen estrellas que brillan un momento en un punto al azar, 
 ## Añadir una noticia
 
 1. Duplica un archivo de `noticias/` y ponle un nombre corto con guiones, por ejemplo `nuevo-viaje.html`.
-2. En `js/i18n.js`, copia un grupo de claves `news.…`, cámbiale el nombre y escribe los textos en los tres idiomas.
+2. En `js/i18n.js`, copia un grupo de claves `news.…`, cámbiale el nombre y escribe los textos en los diez idiomas (el que falte saldrá en español).
 3. En el archivo nuevo, cambia las claves, las fotos y los datos de la cabecera.
 4. En `galeria.html`, copia un bloque `<article class="ncard">` y cambia la foto, el enlace y las claves. Haz lo mismo en `index.html` si es de lo último.
 5. Añade la dirección a `sitemap.xml`.

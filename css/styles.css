@@ -116,6 +116,18 @@ h1, h2, h3, .hero-title, .h1, .h2 {
 .head { max-width: 50rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
 .head > * + * { margin-top: 1.4rem; }
 
+/* Japonés y chino: fuentes del dispositivo (nada que descargar) y espaciado propio */
+html:lang(ja) { --cjk: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP"; }
+html:lang(zh) { --cjk: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC"; }
+html:lang(ja), html:lang(zh) {
+  --display: "Michroma", var(--cjk), sans-serif; --font: "Saira", var(--cjk), sans-serif; --mono: "B612 Mono", var(--cjk), monospace;
+  line-break: strict; word-break: auto-phrase;
+}
+:is(html:lang(ja), html:lang(zh)) :is(h1, h2, h3, .hero-title, .h1, .h2) { letter-spacing: 0; }
+/* Palabras largas (sobre todo en alemán y neerlandés): se parten con guion si no caben */
+:is(h1, h2, h3, p, li) { overflow-wrap: break-word; }
+html:lang(de) :is(h1, h2, h3), html:lang(nl) :is(h1, h2, h3) { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+
 /* 4 · FONDO 3D ------------------------------------------------------------ */
 /* El degradado es la versión sin WebGL: el canvas aparece encima al cargar. */
 .space {
@@ -261,13 +273,15 @@ h1, h2, h3, .hero-title, .h1, .h2 {
 .lens.is-on { opacity: 1; }
 /* Solo refracta mientras se mueve: en reposo el texto queda nítido */
 .refracta .lens.is-moving { backdrop-filter: url(#lente-movil) blur(.35px) brightness(1.12); }
-.lang { position: relative; display: flex; padding: 4px; border-radius: 99px; background: rgba(0, 0, 0, .26); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5); }
-.lang button {
-  min-width: 2.75rem; height: 2.6rem; border: 0; border-radius: 99px; background: none;
-  font: 400 var(--t-data)/1 var(--mono); color: rgba(232, 240, 250, .84); transition: color .25s, background-color .35s;
+.lang {
+  display: flex; align-items: center; justify-content: center; gap: .45rem; flex: none; min-width: 4.6rem; height: 3rem; padding: 0 .95rem;
+  border: 0; border-radius: 99px; background: rgba(0, 0, 0, .26); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5);
+  font: 400 var(--t-data)/1 var(--mono); color: var(--white); transition: background-color .35s;
 }
-.lang button:hover { color: var(--white); }
-.lang [aria-pressed="true"] { color: var(--white); background: rgba(255, 255, 255, .17); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .5); }
+.lang:hover, .lang[aria-expanded="true"] { background: rgba(255, 255, 255, .15); }
+.lang svg { width: .8em; height: .8em; flex: none; transition: transform .45s var(--ease); }
+.lang[aria-expanded="true"] svg { transform: rotate(180deg); }
+.no-js .lang { display: none; }
 
 /* Móvil: página actual con flecha; al pulsarla se abre el menú */
 .nav__cur {
@@ -286,6 +300,20 @@ h1, h2, h3, .hero-title, .h1, .h2 {
   transition: clip-path .55s var(--ease), transform .55s var(--ease), opacity .3s, visibility .55s;
 }
 .sheet.is-open { visibility: visible; opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 30px); }
+/* Desplegable de idiomas: dos columnas, alineado con el botón */
+.sheet--lang {
+  left: auto; width: min(23rem, 100% - 2 * var(--gutter)); padding: .6rem; display: grid; grid-template-columns: 1fr 1fr; gap: .15rem;
+  grid-auto-flow: column; grid-template-rows: repeat(5, auto);
+  max-height: calc(100dvh - 6.5rem); overflow-y: auto; transform-origin: 90% 0;
+}
+.sheet--lang button {
+  display: flex; align-items: center; gap: .8rem; min-height: 2.9rem; padding: 0 .95rem; border: 0; border-radius: 22px; background: none;
+  color: rgba(232, 240, 250, .84); text-align: left; white-space: nowrap; transition: color .25s, background-color .3s;
+}
+.sheet--lang button .data { width: 1.4em; flex: none; }
+.sheet--lang button:hover { color: var(--white); background: rgba(255, 255, 255, .08); }
+.sheet--lang [aria-pressed="true"] { color: var(--white); background: rgba(255, 255, 255, .17); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .5); }
+.sheet--lang [aria-pressed="true"] .data { color: var(--sun); }
 .sheet nav { padding: .7rem; }
 .sheet nav a {
   display: flex; align-items: center; min-height: 3.6rem; padding: .5rem 1.1rem; border-radius: 22px; text-decoration: none; color: var(--white);
@@ -294,7 +322,8 @@ h1, h2, h3, .hero-title, .h1, .h2 {
 .sheet.is-open nav a { opacity: 1; transform: none; transition-delay: calc(var(--i) * 45ms + 60ms); }
 .sheet nav a:active, .sheet nav a:hover { background: rgba(255, 255, 255, .08); }
 .sheet nav [aria-current] { background: rgba(255, 255, 255, .14); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .5); }
-@media (min-width: 861px) { .sheet { display: none; } }
+@media (min-width: 861px) { .sheet:not(.sheet--lang) { display: none; } }
+@media (min-width: 861px) and (max-width: 1000px) { .nav__bar { gap: .7rem; } .nav__links a { padding-inline: .6rem; } }
 
 /* Redes sociales: cada logotipo en su burbuja de cristal */
 @property --ang { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
@@ -474,7 +503,9 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
 .road .data { margin-bottom: auto; padding-bottom: 3rem; }
 .road .h2 + p { margin-top: .7rem; }
 .road li:first-child .data { color: var(--sun); }
-.team { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.1rem; }
+/* Equipo: --col tarjetas por fila; la última fila siempre queda centrada, sea cual sea el número de personas */
+.team { --col: 5; --hueco: 1.1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--hueco); }
+.team > li { flex: 0 0 calc((100% - (var(--col) - 1) * var(--hueco)) / var(--col) - .02px); min-width: 0; }
 .member { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
 .member .slot { height: auto; aspect-ratio: 3 / 4; border-radius: 24px; transition: transform .6s var(--ease); }
 .member .slot img, .modal .slot img { object-fit: cover; object-position: center top; }
@@ -645,7 +676,7 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
 @media (max-width: 1080px) {
   .route { grid-column: span 3; min-height: 14rem; }
   .route:nth-child(3) { grid-column: span 6; }
-  .team { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2.5rem; }
+  .team { --col: 3; row-gap: 2.5rem; }
   .contact, .sim { grid-template-columns: minmax(0, 1fr); }
   .sim__orbit { border-right: 0; border-bottom: 1px solid var(--glass-line); }
   .sim__globe { width: 100%; max-width: 30rem; margin-inline: auto; }
@@ -658,10 +689,8 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
   .nav__bar .logo { width: 92px; padding-block: 11px; }
   .nav__links { display: none; }
   .nav__cur { display: flex; height: 2.75rem; padding: 0 1rem 0 1.15rem; font-size: 1rem; }
-  .lang { padding: 3px; }
-  .lang button { min-width: 2.75rem; height: 2.75rem; }
-  .lang:not(.is-open) button:not([aria-pressed="true"]) { display: none; }
-  .lang.is-open { position: absolute; right: .4rem; z-index: 4; background: #142034; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), -20px 0 30px 6px rgba(9, 16, 27, .8); animation: abre .4s var(--ease); }
+  .lang { min-width: 4.1rem; height: 2.75rem; padding: 0 .8rem; }
+  .sheet--lang { left: .75rem; right: .75rem; width: auto; }
   .partners { grid-template-columns: 1fr; }
   .partners li { border-left: 0; padding-left: 0; }
   .partners li + li { border-top: 1px solid var(--glass-line); }
@@ -715,7 +744,7 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
 @media (max-width: 560px) {
   .routes { grid-template-columns: 1fr; }
   .route, .route:nth-child(3) { grid-column: auto; min-height: 11rem; }
-  .team { grid-template-columns: 1fr 1fr; }
+  .team { --col: 2; }
   .form { grid-template-columns: minmax(0, 1fr); }
   .topics { grid-template-columns: 1fr 1fr; }
   .bento { grid-auto-rows: 10.5rem; gap: .6rem; }
@@ -752,7 +781,10 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
 @media (max-width: 380px) {
   .nav__bar { gap: .3rem; padding: 0 .35rem 0 .95rem; }
   .nav__bar .logo { width: 80px; padding-block: 13px; }
-  .nav__cur { padding: 0 .8rem 0 .95rem; font-size: .92rem; }
+  .nav__cur { flex: 0 1 auto; min-width: 0; padding: 0 .65rem 0 .8rem; gap: .3rem; font-size: .92rem; }
+  .lang { min-width: 3.7rem; gap: .3rem; padding: 0 .6rem; }
+  .sheet--lang { padding: .4rem; }
+  .sheet--lang button { gap: .55rem; padding: 0 .6rem; font-size: 1rem; }
   .part__card .h1 { font-size: 1.25rem; }
   .direct dd { font-size: .95rem; }
 }

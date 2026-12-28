@@ -50,11 +50,8 @@
         </div>
         <!-- Móvil: página actual; al pulsarla se abre el menú de abajo -->
         <button class="nav__cur" type="button" aria-expanded="false" aria-controls="menu"><span data-i18n="nav.mision">Misión</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
-        <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.lang">
-          <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
-          <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
-          <button type="button" data-lang="va" aria-pressed="false" title="Valencià">VA</button>
-        </div>
+        <!-- Idioma: abre el desplegable de abajo, que js/i18n.js rellena con la lista IDIOMAS -->
+        <button class="lang" type="button" aria-expanded="false" aria-controls="idiomas"><span>ES</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
       </nav>
       <div class="sheet liquid" id="menu">
         <nav aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
@@ -64,6 +61,7 @@
           <a href="contacto.html" style="--i:3" data-i18n="nav.contacto">Contacto</a>
         </nav>
       </div>
+      <div class="sheet sheet--lang liquid" id="idiomas" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.lang" data-idiomas></div>
     </div>
   </header>
 
@@ -130,7 +128,7 @@
             <button class="member" type="button" aria-haspopup="dialog" aria-label="Izan Trigueros Sanfélix">
               <span class="slot glass">
                 <!-- Para cambiar la foto, reemplaza este archivo (vertical, 900 × 1200 px) -->
-                <img src="assets/img/equipo/izan.webp" width="900" height="1200" alt="Izan Trigueros Sanfélix" loading="lazy" decoding="async">
+                <img src="assets/img/equipo/izan.webp" width="900" height="1200" alt="Izan Trigueros Sanfélix, LNA Space" loading="lazy" decoding="async">
                 <span class="member__plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
               </span>
             </button>
@@ -147,7 +145,7 @@
             <button class="member" type="button" aria-haspopup="dialog" aria-label="Nicole Valero Staicu">
               <span class="slot glass">
                 <!-- Para cambiar la foto, reemplaza este archivo (vertical, 900 × 1200 px) -->
-                <img src="assets/img/equipo/nicole.webp" width="900" height="1200" alt="Nicole Valero Staicu" loading="lazy" decoding="async">
+                <img src="assets/img/equipo/nicole.webp" width="900" height="1200" alt="Nicole Valero Staicu, LNA Space" loading="lazy" decoding="async">
                 <span class="member__plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
               </span>
             </button>
@@ -164,7 +162,7 @@
             <button class="member" type="button" aria-haspopup="dialog" aria-label="Daniel Bou Traver">
               <span class="slot glass">
                 <!-- Para cambiar la foto, reemplaza este archivo (vertical, 900 × 1200 px) -->
-                <img src="assets/img/equipo/daniel.webp" width="900" height="1200" alt="Daniel Bou Traver" loading="lazy" decoding="async">
+                <img src="assets/img/equipo/daniel.webp" width="900" height="1200" alt="Daniel Bou Traver, LNA Space" loading="lazy" decoding="async">
                 <span class="member__plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
               </span>
             </button>
@@ -181,7 +179,7 @@
             <button class="member" type="button" aria-haspopup="dialog" aria-label="Bianca Císcar Pérez">
               <span class="slot glass">
                 <!-- Para cambiar la foto, reemplaza este archivo (vertical, 900 × 1200 px) -->
-                <img src="assets/img/equipo/bianca.webp" width="900" height="1200" alt="Bianca Císcar Pérez" loading="lazy" decoding="async">
+                <img src="assets/img/equipo/bianca.webp" width="900" height="1200" alt="Bianca Císcar Pérez, LNA Space" loading="lazy" decoding="async">
                 <span class="member__plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
               </span>
             </button>
@@ -198,7 +196,7 @@
             <button class="member" type="button" aria-haspopup="dialog" aria-label="Javier Sales Caminero">
               <span class="slot glass">
                 <!-- Para cambiar la foto, reemplaza este archivo (vertical, 900 × 1200 px) -->
-                <img src="assets/img/equipo/javier.webp" width="900" height="1200" alt="Javier Sales Caminero" loading="lazy" decoding="async">
+                <img src="assets/img/equipo/javier.webp" width="900" height="1200" alt="Javier Sales Caminero, LNA Space" loading="lazy" decoding="async">
                 <span class="member__plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
               </span>
             </button>
@@ -257,7 +255,6 @@
       </div>
       <div class="foot__end data">
         <span>© 2026 LNA Space</span>
-        <span data-i18n="foot.credit">Imágenes de la Tierra: NASA</span>
       </div>
     </div>
   </footer>
