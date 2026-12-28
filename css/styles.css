@@ -542,7 +542,7 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
 .article .copy { font-size: 1.15rem; line-height: 1.75; }
 .more .ncards { margin-top: 2rem; }
 .shot.shot--wide .slot img { object-position: 50% 82%; }
-.shot.shot--wide .slot img[src*="stand-vilaciencia"] { object-position: 50% 42%; }
+.shot.shot--wide .slot img[src*="stand-vilaciencia"] { object-position: 50% 18%; }
 .more { margin-top: 5rem; border-top: 1px solid var(--glass-line); }
 .save { position: absolute; z-index: 3; right: 1rem; top: 1rem; display: inline-flex; align-items: center; gap: .55rem; height: 2.9rem; padding: 0 1.1rem 0 .95rem; border-radius: 99px; color: var(--white); text-decoration: none; font-size: 1rem; background: rgba(8, 14, 24, .55); -webkit-backdrop-filter: blur(12px) saturate(170%); backdrop-filter: blur(12px) saturate(170%); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .55), 0 8px 20px -8px rgba(0, 0, 0, .7); transition: background-color .3s, color .3s; }
 .save:hover { background: var(--white); color: var(--void); }
