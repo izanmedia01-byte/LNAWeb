@@ -9,7 +9,7 @@
   "use strict";
 
   var CDN = ["https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "https://unpkg.com/three@0.170.0/build/three.module.min.js"];
-  var TEX = "assets/textures/";
+  var TEX = document.currentScript.src.replace(/js\/[^\/]*$/, "assets/textures/"); // funciona también desde /noticias/
   var box = document.querySelector(".space[data-scene]");
   if (!box) return;
 
@@ -24,7 +24,9 @@
     if (!document.createElement("canvas").getContext("webgl2")) return sinWebGL();
   } catch (e) { return sinWebGL(); }
 
-  import(CDN[0]).catch(function () { return import(CDN[1]); }).then(arrancar).catch(sinWebGL);
+  var intro = window.LNA_INTRO || Promise.resolve(); // la librería se descarga mientras tanto
+  import(CDN[0]).catch(function () { return import(CDN[1]); })
+    .then(function (T) { return intro.then(function () { arrancar(T); }); }).catch(sinWebGL);
 
   function arrancar(T) {
     var canvas = document.createElement("canvas");

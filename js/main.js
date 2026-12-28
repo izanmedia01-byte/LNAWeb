@@ -1,7 +1,8 @@
 /* ==========================================================================
    LNA SPACE · Interacción
-   Menú · progreso orbital · aparición al scroll · contadores · cristal reactivo
-   simulador · línea temporal · galería · formulario
+   Navegación de cristal líquido · progreso orbital · aparición al scroll
+   contadores · cristal reactivo · simulador · línea temporal · galería
+   perfiles del equipo · formulario
    ========================================================================== */
 (function () {
   "use strict";
@@ -15,25 +16,134 @@
     return n.toLocaleString(l, { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
   }
 
-  /* ---------- Menú móvil ---------- */
-  var burger = $(".burger"), enlaces = $(".nav__links");
-  function menu(abrir) {
-    enlaces.classList.toggle("is-open", abrir);
-    burger.setAttribute("aria-expanded", String(abrir));
-  }
-  if (burger) {
-    burger.addEventListener("click", function () { menu(burger.getAttribute("aria-expanded") !== "true"); });
-    document.addEventListener("click", function (e) { if (!e.target.closest(".nav")) menu(false); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && enlaces.classList.contains("is-open")) { menu(false); burger.focus(); }
-    });
+  /* La animación de entrada solo sale si aún no se ha visitado ninguna página */
+  try { sessionStorage.setItem("lna-visita", "1"); } catch (e) { /* modo privado */ }
+
+  /* ---------- Refracción: mapa de desplazamiento con forma de cápsula (Chrome y Edge) ---------- */
+  var refracta = /Chrome\//.test(navigator.userAgent) && !!window.CSS && CSS.supports("backdrop-filter", "url(#a) blur(1px)");
+  var SVG = "http://www.w3.org/2000/svg", defs;
+  function crearLente(id) {
+    if (!defs) {
+      defs = document.createElementNS(SVG, "svg");
+      defs.setAttribute("width", 0); defs.setAttribute("height", 0); defs.setAttribute("aria-hidden", "true");
+      defs.style.cssText = "position:absolute;pointer-events:none";
+      document.body.appendChild(defs);
+    }
+    var f = document.createElementNS(SVG, "filter"), im = document.createElementNS(SVG, "feImage"), d = document.createElementNS(SVG, "feDisplacementMap");
+    f.id = id; f.setAttribute("color-interpolation-filters", "sRGB");
+    [["x", 0], ["y", 0], ["width", "100%"], ["height", "100%"]].forEach(function (a) { f.setAttribute(a[0], a[1]); });
+    im.setAttribute("result", "mapa"); im.setAttribute("preserveAspectRatio", "none"); im.setAttribute("x", 0); im.setAttribute("y", 0);
+    d.setAttribute("in", "SourceGraphic"); d.setAttribute("in2", "mapa"); d.setAttribute("xChannelSelector", "R"); d.setAttribute("yChannelSelector", "G");
+    f.appendChild(im); f.appendChild(d); defs.appendChild(f);
+    var hecho = "";
+    return {
+      ancho: function (w) { im.setAttribute("width", w); },
+      medir: function (w, h, bisel, fuerza) {
+        w = Math.round(w); h = Math.round(h);
+        if (!w || !h || hecho === w + "x" + h) return;
+        hecho = w + "x" + h;
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        var x = c.getContext("2d"), dat = x.createImageData(w, h), r = h / 2;
+        for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) {
+          var cx = Math.min(Math.max(i + 0.5, r), w - r), dx = i + 0.5 - cx, dy = j + 0.5 - r, l = Math.hypot(dx, dy) || 1;
+          var m = Math.pow(Math.min(1, Math.max(0, 1 - (r - l) / bisel)), 2), k = (j * w + i) * 4;
+          dat.data[k] = 128 - dx / l * m * 127; dat.data[k + 1] = 128 - dy / l * m * 127; dat.data[k + 2] = 128; dat.data[k + 3] = 255;
+        }
+        x.putImageData(dat, 0, 0);
+        im.setAttribute("href", c.toDataURL()); im.setAttribute("width", w); im.setAttribute("height", h);
+        d.setAttribute("scale", fuerza);
+      }
+    };
   }
 
+  /* ---------- Navegación: la lente se desliza y se estira entre enlaces ---------- */
+  var barra = $(".nav__bar"), hoja = $(".sheet"), botonMenu = $(".trio .cur"), lang = $(".lang");
+  if (barra) (function () {
+    var lBarra = refracta && crearLente("lente-barra"), lMovil = refracta && crearLente("lente-movil");
+    if (refracta) document.documentElement.classList.add("refracta");
+    var grupo, lente, casa, meta, izq = 0, der = 0, vi = 0, vd = 0, moviendo = false, antes = 0;
+
+    function caja(el) { return { a: el.offsetLeft, b: el.offsetLeft + el.offsetWidth }; }
+    function preparar() {
+      grupo = $$(".nav__links, .trio", barra).filter(function (g) { return g.offsetParent; })[0];
+      if (!grupo) return;
+      lente = $(".lens", grupo);
+      casa = $("[aria-current], .cur", grupo) || null;
+      if (lBarra) lBarra.medir(barra.offsetWidth, barra.offsetHeight, 32, 30);
+      if (!casa) { lente.classList.remove("is-on"); return; }
+      meta = casa; var c = caja(casa); izq = c.a; der = c.b; vi = vd = 0; pintar();
+      if (lMovil) lMovil.medir(der - izq, lente.offsetHeight, 20, 12);
+      lente.classList.add("is-on");
+    }
+    function pintar() {
+      lente.classList.toggle("is-moving", moviendo);
+      lente.style.transform = "translateX(" + izq.toFixed(2) + "px)"; lente.style.width = Math.max(20, der - izq).toFixed(2) + "px";
+      if (lMovil) lMovil.ancho(Math.max(20, der - izq));
+    }
+    function paso(ahora) {
+      var dt = Math.min(0.032, (ahora - antes) / 1000) || 0.016; antes = ahora;
+      var c = caja(meta), dcha = c.a > izq; // el borde que va delante tira más: así se estira
+      for (var i = 0; i < 2; i++) {
+        var h = dt / 2, ka = dcha ? 210 : 460, kb = dcha ? 460 : 210;
+        vi += ((c.a - izq) * ka - vi * 2 * Math.sqrt(ka) * 0.8) * h; izq += vi * h;
+        vd += ((c.b - der) * kb - vd * 2 * Math.sqrt(kb) * 0.8) * h; der += vd * h;
+      }
+      if (Math.abs(vi) + Math.abs(vd) + Math.abs(c.a - izq) + Math.abs(c.b - der) < 0.4) { izq = c.a; der = c.b; vi = vd = 0; moviendo = false; if (lMovil) lMovil.medir(der - izq, lente.offsetHeight, 20, 12); }
+      pintar();
+      if (moviendo) requestAnimationFrame(paso);
+    }
+    function ir(el) {
+      if (!el || !lente || !grupo.contains(el)) return;
+      if (!casa && !lente.classList.contains("is-on")) { var c = caja(el); izq = c.a; der = c.b; lente.classList.add("is-on"); }
+      meta = el;
+      if (quieto) { var d = caja(el); izq = d.a; der = d.b; return pintar(); }
+      if (!moviendo) { moviendo = true; antes = performance.now(); requestAnimationFrame(paso); }
+    }
+    function volver() { if (casa) ir(casa); else if (lente) lente.classList.remove("is-on"); }
+
+    $$(".nav__links a, .trio a, .trio button", barra).forEach(function (a) {
+      a.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") ir(a); });
+      a.addEventListener("pointerdown", function () { ir(a); });
+      a.addEventListener("focus", function () { if (a.matches(":focus-visible")) ir(a); });
+      a.addEventListener("blur", volver);
+    });
+    $$(".nav__links, .trio", barra).forEach(function (g) { g.addEventListener("pointerleave", volver); g.addEventListener("pointercancel", volver); });
+
+    /* Al hacer scroll gira el brillo del borde y la lente se desplaza un poco */
+    var yPrev = scrollY;
+    addEventListener("scroll", function () {
+      var v = Math.max(-60, Math.min(60, scrollY - yPrev)); yPrev = scrollY;
+      barra.style.setProperty("--ang", (scrollY * 0.12 % 360).toFixed(1) + "deg");
+      if (quieto || !lente || !meta || matchMedia("(hover: none)").matches && moviendo) return;
+      vi += v * 3; vd += v * 5;
+      if (!moviendo) { moviendo = true; antes = performance.now(); requestAnimationFrame(paso); }
+    }, { passive: true });
+
+    /* Móvil: pulsar la página actual despliega el menú completo */
+    function menu(abrir) {
+      hoja.classList.toggle("is-open", abrir); botonMenu.setAttribute("aria-expanded", String(abrir));
+      if (abrir) lang.classList.remove("is-open");
+    }
+    botonMenu.addEventListener("click", function () { menu(botonMenu.getAttribute("aria-expanded") !== "true"); });
+    /* Móvil: el idioma muestra solo el actual y se abre al tocarlo */
+    lang.addEventListener("click", function () { lang.classList.toggle("is-open"); menu(false); });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".nav")) { menu(false); lang.classList.remove("is-open"); } });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      lang.classList.remove("is-open");
+      if (hoja.classList.contains("is-open")) { menu(false); botonMenu.focus(); }
+    });
+
+    preparar();
+    new ResizeObserver(preparar).observe(barra);
+    alCambiarIdioma(function () { requestAnimationFrame(preparar); });
+    if (document.fonts) document.fonts.ready.then(preparar);
+  })();
+
   /* ---------- Progreso de lectura orbital ---------- */
-  var nav = $(".nav"), vuelta = $(".lap"), arco = $(".lap .arc"), sat = $(".lap .sat");
+  var vuelta = $(".lap"), arco = $(".lap .arc"), sat = $(".lap .sat");
   function progreso() {
     var max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    if (nav) nav.classList.toggle("is-scrolled", scrollY > 40);
     if (!vuelta) return;
     vuelta.hidden = max < 200;
     arco.style.strokeDashoffset = 100 - p * 100;
@@ -213,24 +323,51 @@
         }, quieto ? 0 : 260);
       });
     });
-    /* Las fotos reales se pueden ampliar; los huecos vacíos, no. */
+    /* Cada foto real recibe sola su botón de descarga y se puede ampliar; los huecos vacíos, no.
+       data-full="ruta" en la <img> permite descargar una versión más grande que la que se muestra. */
     var visor = $(".viewer");
     fotos.forEach(function (s) {
       var img = $(".slot > img", s);
-      if (!img || !visor || !visor.showModal) return;
-      var b = document.createElement("button");
+      if (!img) return;
+      var titulo = $("figcaption .h2", s), archivo = img.dataset.full || img.getAttribute("src");
+      var baja = document.createElement("a"), b = document.createElement("button");
+      baja.className = "save"; baja.href = archivo; baja.download = "LNA-Space-" + archivo.split("/").pop();
+      baja.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span></span>';
       b.type = "button"; b.className = "zoom";
-      var titulo = function () { b.setAttribute("aria-label", t("gal.zoom") + ": " + $("figcaption .h2", s).textContent); };
-      titulo(); alCambiarIdioma(titulo);
-      s.appendChild(b);
-      b.addEventListener("click", function () {
-        $("img", visor).src = img.currentSrc || img.src; $("img", visor).alt = img.alt;
-        $("p", visor).textContent = $("figcaption .h2", s).textContent;
+      function rotular() {
+        $("span", baja).textContent = t("pics.save");
+        baja.setAttribute("aria-label", t("pics.save") + ": " + titulo.textContent);
+        b.setAttribute("aria-label", t("gal.zoom") + ": " + titulo.textContent);
+      }
+      rotular(); alCambiarIdioma(rotular);
+      s.appendChild(b); s.appendChild(baja);
+      if (visor && visor.showModal) b.addEventListener("click", function () {
+        $("img", visor).src = archivo; $("img", visor).alt = img.alt;
+        $("p", visor).textContent = titulo.textContent;
         visor.showModal();
       });
     });
     if (visor) visor.addEventListener("click", function (e) { if (e.target === visor || e.target.closest("button")) visor.close(); });
   })();
+
+  /* ---------- Equipo: ventana con el perfil ---------- */
+  var modal = $("#perfil");
+  if (modal && modal.showModal) {
+    $$(".member").forEach(function (m) {
+      m.addEventListener("click", function () {
+        var li = m.closest("li"), dentro = $(".modal__in", modal);
+        var foto = $(".slot", m).cloneNode(true), mas = $(".member__plus", foto); if (mas) mas.remove();
+        var info = document.createElement("div");
+        info.appendChild($(".name", li).cloneNode(true)).id = "perfil-nombre";
+        var rol = $(".role", li).cloneNode(true); rol.className = "role"; info.appendChild(rol);
+        [].slice.call($(".member__more", li).cloneNode(true).children).forEach(function (n) { info.appendChild(n); });
+        dentro.replaceChildren(foto, info); dentro.scrollTop = 0;
+        modal.showModal();
+      });
+    });
+    /* Se cierra con la X, pulsando fuera o con Escape (esto último lo hace el navegador) */
+    modal.addEventListener("click", function (e) { if (e.target === modal || e.target.closest(".close")) modal.close(); });
+  }
 
   /* ---------- Contacto ---------- */
   var copiar = $("#copy-mail");

@@ -27,10 +27,13 @@ Todo está al principio de `css/styles.css`. Cambiar ahí un valor lo cambia en 
 
 ## Tipografía (Google Fonts)
 
-- **Saira**: titulares y texto. Es variable en anchura; los titulares usan `font-stretch: 116%` para acercarse a las letras anchas y de esquina redonda del logotipo.
-- **B612 Mono**: datos, fechas y lecturas. La encargó Airbus para las pantallas de cabina.
+- **Michroma** (`--display`): titulares `h1`, `h2`, `h3`, nombres y cifras grandes. Es geométrica, ancha y de esquinas redondeadas, igual que las letras del logotipo.
+- **Saira** (`--font`): texto corrido, botones y menú. Limpia y muy legible.
+- **B612 Mono** (`--mono`): datos, fechas y lecturas. La encargó Airbus para las pantallas de cabina.
 
-Reglas: titulares en minúscula normal, nunca todo en mayúsculas. La monoespaciada solo para datos de verdad (cifras, fechas, coordenadas).
+Reglas: titulares en minúscula normal, nunca todo en mayúsculas. Michroma solo tiene un grosor: no usar negrita con ella ni ponerla en párrafos. La monoespaciada solo para datos de verdad (cifras, fechas, coordenadas).
+
+El nombre del colaborador se escribe siempre **TEIDESAT**, todo en mayúsculas.
 
 | Clase | Uso |
 |---|---|
@@ -57,6 +60,17 @@ Reglas:
 - Si hay mucho texto encima del fondo 3D, usar `glass glass--deep`.
 - Si el navegador no soporta el desenfoque, el panel pasa a ser oscuro casi opaco.
 
+### Navegación (`.liquid` y `.lens`)
+
+- La barra es una cápsula con brillo arriba y a los lados, sombra interior y un reflejo en el borde que gira con el scroll.
+- `.lens` es la lente: se desliza y se estira hasta el enlace señalado, y vuelve a la página actual.
+- En Chrome y Edge los bordes **refractan de verdad** lo que hay detrás. Safari y Firefox no lo permiten todavía y muestran el mismo cristal con desenfoque.
+- Móvil: página anterior · página actual · página siguiente · idioma. Pulsar la página actual abre el menú completo.
+
+## Animación de entrada (`js/intro.js`)
+
+Solo en Inicio, 0,9 segundos. Sale al entrar directamente por primera vez y al recargar. No sale al llegar desde otra página de la web, con atrás/adelante ni con "reducir movimiento". La duración se cambia en `DURACION`.
+
 ## Animación
 
 | Qué | Cómo |
@@ -78,7 +92,7 @@ Cada página elige la suya con `<div class="space" data-scene="...">`:
 | `earth` | Inicio | Tierra con luces nocturnas, atmósfera, amanecer y órbitas |
 | `module` | Argos | El módulo Argos, que se despieza con el scroll |
 | `orbits` | Misión | Globo de puntos con órbitas |
-| `drift` | Galería | Estrellas en profundidad |
+| `drift` | Novedades y noticias | Estrellas en profundidad |
 | `signal` | Contacto | Globo de puntos con señal desde el Grau de Castelló |
 | `lost` | 404 | Argos a la deriva |
 
@@ -88,10 +102,12 @@ La forma del módulo sigue el modelo CAD de la web anterior. Los componentes int
 
 ```
 index.html  argos.html  mision.html  galeria.html  contacto.html  404.html
+noticias/             una página por noticia
 CNAME                 dominio propio
 css/styles.css        sistema de diseño
 js/i18n.js            TODOS los textos, en los 3 idiomas
 js/main.js            interacción
+js/intro.js           animación de entrada de Inicio
 js/space-scene.js     escenas 3D
 assets/img/           logotipo, imagen para redes, galeria/ y equipo/
 assets/textures/      texturas de la Tierra
@@ -101,6 +117,22 @@ assets/video/         vídeos propios
 ## Cambiar un texto
 
 Abre `js/i18n.js`, busca la frase y edítala en los tres idiomas. No hace falta tocar el HTML: lo que hay ahí es la copia en español que leen los buscadores.
+
+## Añadir una noticia
+
+1. Duplica un archivo de `noticias/` y ponle un nombre corto con guiones, por ejemplo `nuevo-viaje.html`.
+2. En `js/i18n.js`, copia un grupo de claves `news.NOMBRE.*` y escribe el texto en los tres idiomas.
+3. En tu archivo nuevo, cambia las claves antiguas por las nuevas y actualiza el título, la descripción y las direcciones de la cabecera.
+4. En `galeria.html`, copia un bloque `<li>` de la lista de novedades y apunta al archivo nuevo.
+5. Añade la dirección a `sitemap.xml`.
+
+## Botón de descarga de la galería
+
+Aparece solo en cada foto real. Descarga el mismo archivo que se ve; para ofrecer uno más grande, añade `data-full="ruta/de/la/foto-grande.jpg"` a la `<img>`.
+
+## Perfiles del equipo
+
+Cada tarjeta de `mision.html` guarda sus méritos en `member__more`. La ventana usa la misma foto que la tarjeta: al poner la foto una vez, sale en los dos sitios.
 
 ## Poner una foto real
 

@@ -2,7 +2,7 @@
 <html lang="es" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="meta.argos.title">Proyecto Argos · LNA Space</title>
   <meta name="description" content="Cómo funciona Argos: estructura, electrónica, sensores, telemetría y comunicaciones, fases del proyecto y línea temporal." data-i18n-attr="content:meta.argos.desc">
   <link rel="canonical" href="https://www.lnaspace.com/argos.html">
@@ -21,10 +21,12 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&amp;family=Saira:wdth,wght@100..125,200..600&amp;display=swap">
+  <!-- Las fuentes se cargan sin bloquear la página -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&amp;family=Michroma&amp;family=Saira:wght@300..600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&amp;family=Michroma&amp;family=Saira:wght@300..600&amp;display=swap"></noscript>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/i18n.js"></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js" defer blocking="render"></script>
   <script src="js/space-scene.js" defer></script>
 </head>
 <body>
@@ -35,22 +37,40 @@
 
   <header class="nav">
     <div class="wrap">
-      <nav class="nav__bar glass" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+      <nav class="nav__bar liquid" aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
         <a class="logo" href="index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
-        <div class="nav__links" id="menu">
+        <!-- Escritorio: todas las páginas -->
+        <div class="nav__links">
           <a href="index.html" data-i18n="nav.home">Inicio</a>
           <a href="argos.html" aria-current="page" data-i18n="nav.argos">Argos</a>
           <a href="mision.html" data-i18n="nav.mision">Misión</a>
-          <a href="galeria.html" data-i18n="nav.galeria">Galería</a>
+          <a href="galeria.html" data-i18n="nav.galeria">Novedades</a>
           <a href="contacto.html" data-i18n="nav.contacto">Contacto</a>
+          <span class="lens" aria-hidden="true"></span>
+        </div>
+        <!-- Móvil: anterior · actual (abre el menú) · siguiente -->
+        <div class="trio">
+          <a href="index.html"><span data-i18n="nav.home">Inicio</span></a>
+          <button class="cur" type="button" aria-expanded="false" aria-controls="menu"><span data-i18n="nav.argos">Argos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+          <a href="mision.html"><span data-i18n="nav.mision">Misión</span></a>
+          <span class="lens" aria-hidden="true"></span>
         </div>
         <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:nav.lang">
           <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
           <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
           <button type="button" data-lang="va" aria-pressed="false" title="Valencià">VA</button>
         </div>
-        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir o cerrar el menú" data-i18n-attr="aria-label:nav.menu"><i></i><i></i></button>
       </nav>
+      <div class="sheet liquid" id="menu">
+        <nav aria-label="Navegación principal" data-i18n-attr="aria-label:nav.label">
+          <a href="index.html" style="--i:0" data-i18n="nav.home">Inicio</a>
+          <a href="argos.html" style="--i:1" aria-current="page" data-i18n="nav.argos">Argos</a>
+          <a href="mision.html" style="--i:2" data-i18n="nav.mision">Misión</a>
+          <a href="galeria.html" style="--i:3" data-i18n="nav.galeria">Novedades</a>
+          <a href="contacto.html" style="--i:4" data-i18n="nav.contacto">Contacto</a>
+        </nav>
+        <a class="logo" href="index.html" aria-label="LNA Space, ir al inicio" data-i18n-attr="aria-label:nav.logo"><svg viewBox="0 0 420 104" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="12"><path d="M7 1v55a18 18 0 0 0 18 18h104"/><path d="M152 80V25a18 18 0 0 1 18-18h78a18 18 0 0 1 18 18v55"/><path d="M289 80V25a18 18 0 0 1 18-18h89a18 18 0 0 1 18 18v55M289 45h125"/></g><g stroke-width="2.6"><path d="M174 90h-17a3 3 0 0 0 0 6h14a3 3 0 0 1 0 6h-17M182 103V90h15a4 4 0 0 1 0 8h-15M206 103V94a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v9M206 98h19M251 90h-13a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h13M277 90h-18v12h18M259 96h16"/></g></svg></a>
+      </div>
     </div>
   </header>
 
@@ -121,7 +141,7 @@
           <p data-i18n="part.5.p">Argos no vuela solo: va dentro de un satélite que le da energía y estabilidad. Un sistema interno conecta las partes del experimento.</p>
           <ul>
             <li data-i18n="part.5.a"><b>Enlace interno.</b> Probado durante el verano de 2025.</li>
-            <li data-i18n="part.5.b"><b>Compatible con OBA Faraday.</b> Es el satélite para el que se adaptó Argos 2.0.</li>
+            <li data-i18n="part.5.b"><b>Diseño modular.</b> Preparado para integrarse en distintos satélites.</li>
           </ul>
         </div>
       </div>
@@ -169,9 +189,9 @@
             <div class="tl__panel" role="tabpanel" id="hito-2" aria-labelledby="tab-2"><h3 class="h1" data-i18n="tl.2.t">24 horas sin parar</h3><p class="lede" data-i18n="tl.2.p">Corregidos los fallos de código, Argos registró y guardó datos de temperatura durante más de un día entero en casa de un miembro del equipo.</p></div>
             <div class="tl__panel" role="tabpanel" id="hito-3" aria-labelledby="tab-3"><h3 class="h1" data-i18n="tl.3.t">Segundo premio en Water Rockets</h3><p class="lede" data-i18n="tl.3.p">Parte del equipo compitió con cohetes de agua en la Universitat Jaume I. Después empezaron las primeras colaboraciones con empresas del sector espacial.</p></div>
             <div class="tl__panel" role="tabpanel" id="hito-4" aria-labelledby="tab-4"><h3 class="h1" data-i18n="tl.4.t">Volver a empezar, mejor</h3><p class="lede" data-i18n="tl.4.p">El departamento de electrónica inició un rediseño completo de Argos y probó su sistema de comunicación interno.</p></div>
-            <div class="tl__panel" role="tabpanel" id="hito-5" aria-labelledby="tab-5"><h3 class="h1" data-i18n="tl.5.t">Presentamos Argos 2.0</h3><p class="lede" data-i18n="tl.5.p">Más potente, más resistente y compatible con el satélite OBA Faraday. Lo presentamos ante el claustro del instituto.</p></div>
-            <div class="tl__panel" role="tabpanel" id="hito-6" aria-labelledby="tab-6"><h3 class="h1" data-i18n="tl.6.t">Por encima de 250 °C</h3><p class="lede" data-i18n="tl.6.p">Tras semanas de pruebas validamos toda la electrónica. El sistema de medición registró picos superiores a 250 °C.</p></div>
-            <div class="tl__panel" role="tabpanel" id="hito-7" aria-labelledby="tab-7"><h3 class="h1" data-i18n="tl.7.t">Premio en Vilaciència</h3><p class="lede" data-i18n="tl.7.p">En Vila-real, entre 55 proyectos y más de 140 estudiantes de cinco países, Argos ganó el segundo premio de la categoría TEC.</p></div>
+            <div class="tl__panel" role="tabpanel" id="hito-5" aria-labelledby="tab-5"><h3 class="h1" data-i18n="tl.5.t">Presentamos Argos 2.0</h3><p class="lede" data-i18n="tl.5.p">Más potente y más resistente. Lo presentamos ante el claustro del instituto.</p></div>
+            <div class="tl__panel" role="tabpanel" id="hito-6" aria-labelledby="tab-6"><h3 class="h1" data-i18n="tl.6.t">Por encima de 250 grados</h3><p class="lede" data-i18n="tl.6.p">Tras semanas de pruebas validamos toda la electrónica. El sistema de medición registró picos superiores a 250 °C.</p></div>
+            <div class="tl__panel" role="tabpanel" id="hito-7" aria-labelledby="tab-7"><h3 class="h1" data-i18n="tl.7.t">Premio en Vilaciència</h3><p class="lede" data-i18n="tl.7.p">En Vila-real, entre 55 proyectos seleccionados y más de 140 estudiantes, Argos ganó el segundo premio de la categoría TEC.</p></div>
             <div class="tl__panel" role="tabpanel" id="hito-8" aria-labelledby="tab-8"><h3 class="h1" data-i18n="tl.8.t">Zientzia Azoka, Bilbao</h3><p class="lede" data-i18n="tl.8.p">El premio nos llevó a la feria de Elhuyar, al aire libre. Volvimos con muchas ideas para mejorar el proyecto.</p></div>
             <div class="tl__panel is-on" role="tabpanel" id="hito-9" aria-labelledby="tab-9"><h3 class="h1" data-i18n="tl.9.t">El siguiente Argos</h3><p class="lede" data-i18n="tl.9.p">Un nuevo prototipo está en desarrollo mientras concretamos las próximas aventuras.</p></div>
           </div>
@@ -202,14 +222,14 @@
             <a href="index.html" data-i18n="nav.home">Inicio</a>
             <a href="argos.html" data-i18n="nav.argos">Argos</a>
             <a href="mision.html" data-i18n="nav.mision">Misión</a>
-            <a href="galeria.html" data-i18n="nav.galeria">Galería</a>
+            <a href="galeria.html" data-i18n="nav.galeria">Novedades</a>
             <a href="contacto.html" data-i18n="nav.contacto">Contacto</a>
           </nav>
           <nav aria-label="Redes" data-i18n-attr="aria-label:foot.social">
-            <a href="https://www.instagram.com/lna_space/" rel="noopener">Instagram</a>
-            <a href="https://youtube.com/@lnaspace" rel="noopener">YouTube</a>
-            <a href="https://www.tiktok.com/@lna.space" rel="noopener">TikTok</a>
-            <a href="mailto:lna.space.official@gmail.com" data-i18n="con.mail">Correo</a>
+            <a href="https://www.instagram.com/lna_space/" rel="noopener"><i aria-hidden="true">📸</i> Instagram</a>
+            <a href="https://youtube.com/@lnaspace" rel="noopener"><i aria-hidden="true">▶️</i> YouTube</a>
+            <a href="https://www.tiktok.com/@lna.space" rel="noopener"><i aria-hidden="true">🎵</i> TikTok</a>
+            <a href="mailto:lna.space.official@gmail.com"><i aria-hidden="true">✉️</i> <span data-i18n="con.mail">Correo</span></a>
           </nav>
         </div>
       </div>
