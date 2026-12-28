@@ -431,8 +431,8 @@
       e.preventDefault();
       var malos = campos.filter(function (c) { return !validar(c); });
       if (malos.length) return malos[0].el.focus();
-      if (form.elements._gotcha.value) return;
-      var temaEl = $("[name=tema]:checked", form), asunto = "[LNA Space] " + t(temaEl.dataset.key) + " · " + form.elements.nombre.value.trim();
+      if (form.elements._honey.value) return;
+      var temaEl = $("[name=tema]:checked", form), asunto = "[Web LNA Space] " + temaEl.value + " · " + form.elements.nombre.value.trim();
       var url = form.dataset.endpoint;
 
       if (!url) { // Sin servicio configurado: se abre la aplicación de correo
@@ -441,10 +441,14 @@
         location.href = "mailto:" + form.dataset.mail + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
         return decir("form.mailto");
       }
-      var datos = new FormData(form); datos.append("_subject", asunto);
+      var datos = new FormData(form);
+      datos.append("idioma", document.documentElement.lang);
+      datos.append("_subject", asunto); datos.append("_template", "table"); datos.append("_captcha", "false");
       enviar.disabled = true; rotulo.textContent = t("form.sending");
       fetch(url, { method: "POST", body: datos, headers: { Accept: "application/json" } })
-        .then(function (r) { if (!r.ok) throw 0; form.reset(); decir("form.ok"); })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        /* El servicio puede contestar "200" aunque no lo haya enviado: solo damos por bueno su success */
+        .then(function (r) { if (String(r.success) !== "true") throw 0; form.reset(); decir("form.ok"); })
         .catch(function () { decir("form.fail", true); })
         .then(function () { enviar.disabled = false; rotulo.textContent = t("form.send"); });
     });

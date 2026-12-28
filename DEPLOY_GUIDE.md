@@ -89,12 +89,13 @@ Si la casilla sale en gris, GitHub está creando el certificado. Vuelve en una h
 
 ## Recibir los mensajes del formulario
 
-Ahora el formulario abre la aplicación de correo del visitante con el mensaje ya escrito. Para que os lleguen directamente:
+Cada mensaje llega a `lna.space.official@gmail.com` a través de <https://formsubmit.co>, gratis y sin crear cuenta.
 
-1. Crea una cuenta gratis en <https://formspree.io> con `lna.space.official@gmail.com`.
-2. Crea un formulario y copia su dirección, parecida a `https://formspree.io/f/abcdwxyz`.
-3. En GitHub abre `contacto.html`, pulsa el lápiz, busca `data-endpoint=""` y pega la dirección entre las comillas.
-4. Pulsa **Commit changes** y envíate un mensaje de prueba.
+1. La primera vez que se envía el formulario, FormSubmit manda un correo de confirmación. Ábrelo y pulsa el botón para activarlo (mira también en spam).
+2. Envíate un mensaje de prueba y comprueba que llega. Al darle a **Responder**, contestas directamente a quien escribió.
+3. **Al conectar tu dominio propio, repite la prueba:** es posible que FormSubmit pida confirmar otra vez.
+
+Para usar otro correo, cambia la dirección en `contacto.html`: aparece en `data-endpoint`, `data-mail` y `action` del formulario.
 
 ## Cambiar cosas más adelante
 

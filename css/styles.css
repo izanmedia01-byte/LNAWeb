@@ -613,7 +613,9 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
 .viewer button { position: absolute; top: .8rem; right: .8rem; }
 
 /* 12 · CONTACTO ----------------------------------------------------------- */
-.contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.contact__top { margin-bottom: clamp(2.25rem, 5vw, 3.75rem); }
+.contact__top > * + * { margin-top: 1.2rem; }
+.contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
 .direct { margin-block: 1.2rem 1.5rem; }
 .direct > div { padding-block: 1.2rem; border-top: 1px solid var(--glass-line); }
 .direct > div { position: relative; display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1.1rem; align-items: center; }
