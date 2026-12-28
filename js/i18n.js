@@ -51,8 +51,13 @@
     "foot.credit": { es: "Imágenes de la Tierra: NASA", en: "Earth imagery: NASA", va: "Imatges de la Terra: NASA" },
 
     /* ---------- Inicio ---------- */
-    "home.title": { es: "Del instituto al espacio", en: "From high school to space", va: "De l'institut a l'espai" },
-    "home.lede": { es: "Estudiamos cómo el Sol calienta los satélites.", en: "We study how the Sun heats satellites.", va: "Estudiem com el Sol calfa els satèl·lits." },
+    "home.title": { es: "Del aula al espacio", en: "From the classroom to space", va: "De l'aula a l'espai" },
+    "home.lede": { es: "Ciencia real impulsada por la curiosidad.", en: "Real science, driven by curiosity.", va: "Ciència real impulsada per la curiositat." },
+    "home.intro": {
+      es: "Somos un equipo de estudiantes desarrollando <b>Argos</b>, una carga útil diseñada para integrarse en un satélite en órbita. Nuestro objetivo es estudiar cómo influye la iluminación solar en la temperatura extrema que alcanzan los objetos en el espacio. Desde el aula, diseñamos tecnología real para comprender el entorno orbital.",
+      en: "We are a team of students developing <b>Argos</b>, a payload designed to be integrated into a satellite in orbit. Our goal is to study how sunlight influences the extreme temperatures that objects reach in space. From the classroom, we design real technology to understand the orbital environment.",
+      va: "Som un equip d'estudiants que desenvolupa <b>Argos</b>, una càrrega útil dissenyada per a integrar-se en un satèl·lit en òrbita. El nostre objectiu és estudiar com influïx la il·luminació solar en la temperatura extrema que assolixen els objectes en l'espai. Des de l'aula, dissenyem tecnologia real per a comprendre l'entorn orbital."
+    },
     "home.cta1": { es: "Conoce Argos", en: "Meet Argos", va: "Coneix Argos" },
     "home.cta2": { es: "Colabora", en: "Partner with us", va: "Col·labora" },
 
@@ -293,7 +298,6 @@
     "pics.title": { es: "Galería", en: "Gallery", va: "Galeria" },
     "pics.lede": { es: "Descárgalas y, si las publicas, menciónanos.", en: "Download them and credit us if you publish them.", va: "Descarrega-les i, si les publiques, menciona'ns." },
     "pics.save": { es: "Descargar", en: "Download", va: "Descarregar" },
-    "gal.space": { es: "Cohetes y espacio", en: "Rockets and space", va: "Coets i espai" },
     "gal.filter": { es: "Filtrar la galería", en: "Filter the gallery", va: "Filtrar la galeria" },
     "gal.all": { es: "Todo", en: "All", va: "Tot" },
     "gal.argos": { es: "Argos", en: "Argos", va: "Argos" },
@@ -308,7 +312,6 @@
     /* ---------- Pies de foto (img.NOMBRE = archivo assets/img/galeria/NOMBRE.jpg) ---------- */
     "img.argos-despiezado": { es: "Argos despiezado", en: "Argos, exploded view", va: "Argos desmuntat" },
     "img.argos-montado": { es: "Argos montado", en: "Argos, assembled", va: "Argos muntat" },
-    "img.europa-de-noche": { es: "Europa de noche", en: "Europe at night", va: "Europa de nit" },
     "img.electronica-prototipo": { es: "Electrónica del primer prototipo", en: "Electronics of the first prototype", va: "Electrònica del primer prototip" },
     "img.soldadura-sensor": { es: "Sensor listo para soldar", en: "Sensor ready for soldering", va: "Sensor llest per a soldar" },
     "img.primer-montaje": { es: "Pruebas en placa", en: "Breadboard tests", va: "Proves en placa" },

@@ -321,7 +321,16 @@
   /* ---------- Galería: filtros y visor ---------- */
   var filtros = $$("[data-filter]");
   if (filtros.length) (function () {
-    var fotos = $$(".shot");
+    var fotos = $$(".shot"), estrecha = matchMedia("(max-width: 860px)");
+    /* Al filtrar, la cuadrícula pasa a ser regular y la primera foto se ensancha si sobra sitio: nunca quedan huecos */
+    function cuadrar() {
+      var todo = $('[data-filter="all"]').getAttribute("aria-pressed") === "true", cols = estrecha.matches ? 2 : 3;
+      var vistas = fotos.filter(function (s) { return !s.hidden; }), falta = (cols - vistas.length % cols) % cols;
+      fotos[0].parentNode.classList.toggle("bento--regular", !todo);
+      fotos.forEach(function (s) { s.classList.remove("es-doble", "es-entera"); });
+      if (!todo && falta) vistas[0].classList.add(falta === 2 ? "es-entera" : "es-doble");
+    }
+    estrecha.addEventListener("change", cuadrar);
     filtros.forEach(function (b) {
       b.addEventListener("click", function () {
         var f = b.dataset.filter;
@@ -329,6 +338,7 @@
         fotos.forEach(function (s) { s.classList.add("is-out"); });
         setTimeout(function () {
           fotos.forEach(function (s) { s.hidden = f !== "all" && s.dataset.cat.split(" ").indexOf(f) < 0; });
+          cuadrar();
           requestAnimationFrame(function () { requestAnimationFrame(function () { fotos.forEach(function (s) { s.classList.remove("is-out"); }); }); });
         }, quieto ? 0 : 260);
       });

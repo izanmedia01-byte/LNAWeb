@@ -132,6 +132,7 @@ Abre `js/i18n.js`, busca la frase y edítala en los tres idiomas. No hace falta 
 - `assets/img/galeria/`: foto grande en `.jpg` (la que se descarga).
 - `assets/img/galeria/mini/`: la misma foto, ligera, en `.webp` y unos 1000 px (la que se ve en la página).
 - `assets/img/equipo/`: retratos verticales, 900 × 1200 px.
+- Si una foto ancha de la galería corta algo importante, cambia su encuadre en `css/styles.css` (busca `stand-vilaciencia` como ejemplo).
 - El pie de cada foto está en `js/i18n.js` con la clave `img.nombre-de-la-foto`.
 - Toda foto lleva `loading="lazy" decoding="async"`, salvo las que se ven nada más abrir la página.
 - Antes de subir una foto, quita la ubicación GPS y comprueba que las personas (o sus familias, si son menores) están de acuerdo.
