@@ -111,6 +111,8 @@ Al añadir una noticia, añade también su dirección a `sitemap.xml`.
 
 ## Cambiar cosas más adelante
 
+> Las páginas piden los estilos y programas con un número de versión, por ejemplo `styles.css?v=10ee0d2c`. Si editas a mano un archivo de `css/` o `js/`, los visitantes habituales pueden tardar unos 10 minutos en verlo. Para que sea inmediato, cambia ese número en los HTML.
+
 Todo se puede hacer desde la web de GitHub. Cada cambio se publica solo en uno o dos minutos.
 
 - **Textos:** abre `js/i18n.js`, pulsa el lápiz y edita la frase en los diez idiomas (una línea por idioma).
