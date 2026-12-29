@@ -209,7 +209,22 @@ El borde (`::before`) es un `conic-gradient` que arranca en `--ang`. En la barra
 | `.sim` | Simulador de una órbita con globo térmico |
 | `.form`, `.field`, `.topics` | Formulario. Campo de 3.4rem, foco cian con halo de 4 px |
 | `.lap` | Progreso de lectura: un satélite da una vuelta a la órbita. Al pulsarlo se vuelve arriba |
+| `.scroll-indicator` | Flechas que invitan a bajar (ver abajo) |
 | `.foot` | Pie: logotipo grande, páginas y redes |
+
+### Indicador de scroll
+
+Dos flechas finas (`.scroll-indicator`): trazo blanco de 1,6 con brillo `rgba(125,200,255,.75)`, que bajan 8 px y se encienden una tras otra cada 2,6 s. Zona táctil de 3rem.
+
+```html
+<button class="scroll-indicator" type="button" aria-label="Seguir bajando" data-i18n-attr="aria-label:nav.down"><svg …/><svg …/></button>
+```
+
+- **`--inicio`**: una por página, antes de `.lap`. Fija y centrada abajo, a `1.1rem + env(safe-area-inset-bottom)`. Se apaga al bajar 90 px y vuelve al subir. Si tiene texto o fotos detrás, `js/main.js` añade `--velo` y se funden a oscuro.
+- **Sin modificador**: último elemento de una `<section>` que parece terminar ahí. Hoy está en los bloques `.part` de Argos y en algunos huecos de Inicio, Misión y Novedades. No se pone donde el contenido ya asoma por abajo.
+- Al pulsarla baja al bloque siguiente; si queda lejos, avanza tres cuartos de pantalla.
+- Solo se mueve mientras se ve. Con «reducir movimiento», queda quieta y el salto es directo.
+- La página 404 no la lleva: no hay nada debajo.
 
 ### Burbujas de redes
 

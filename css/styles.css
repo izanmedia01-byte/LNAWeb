@@ -367,6 +367,33 @@ html:lang(de) :is(h1, h2, h3), html:lang(nl) :is(h1, h2, h3) { hyphens: auto; hy
 .lap .planet { fill: #14304f; }
 .lap.is-night .arc { stroke: var(--cold); }
 
+/* Indicador de scroll: dos flechas finas que invitan a bajar. js/main.js hace el desplazamiento y lo apaga.
+   --inicio: fijo abajo en la primera pantalla de cada página; desaparece al bajar.
+   Sin modificador: en el hueco inferior de una sección que parece terminar ahí. */
+.scroll-indicator {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(var(--section) / 2 - 1.5rem); margin-inline: auto;
+  width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--white);
+  display: grid; place-content: center; justify-items: center; -webkit-tap-highlight-color: transparent;
+}
+.scroll-indicator svg { width: 26px; height: 11px; opacity: .3; filter: drop-shadow(0 0 5px rgba(125, 200, 255, .75)); animation: baja 2.6s ease-in-out infinite; animation-play-state: paused; }
+.scroll-indicator svg + svg { animation-delay: .22s; }
+.scroll-indicator.is-on svg { animation-play-state: running; }
+@keyframes baja { 0%, 100% { transform: translateY(-4px); opacity: .3; } 45% { transform: translateY(4px); opacity: .95; } }
+.scroll-indicator::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; transform: scale(.7); transition: opacity .35s, transform .5s var(--ease); background: radial-gradient(circle, rgba(160, 205, 255, .3), transparent 68%); }
+.scroll-indicator:active::after { opacity: 1; transform: none; }
+@media (hover: hover) { .scroll-indicator:hover::after { opacity: 1; transform: scale(1.25); } }
+.part { position: relative; }
+.part .scroll-indicator { bottom: 1.25rem; }
+.scroll-indicator--inicio {
+  position: fixed; z-index: 39; bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
+  visibility: hidden; opacity: 0; transition: opacity .5s, visibility .5s;
+}
+.scroll-indicator--inicio.is-on { visibility: visible; opacity: 1; }
+/* Si debajo hay texto o fotos, se funden a oscuro para que la flecha no los pise */
+.scroll-indicator--inicio::before { content: ""; position: fixed; z-index: -2; inset: auto 0 0; height: 9rem; pointer-events: none; opacity: 0; background: linear-gradient(transparent, rgba(3, 6, 11, .82) 52%, rgba(3, 6, 11, .96)); }
+.scroll-indicator--velo::before { opacity: 1; }
+.no-js .scroll-indicator { display: none; }
+
 /* 8 · INICIO -------------------------------------------------------------- */
 /* Animación de entrada (js/intro.js) */
 .intro { position: fixed; inset: 0; z-index: 90; width: 100%; height: 100%; background: var(--void); pointer-events: none; }
@@ -699,6 +726,7 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   @view-transition { navigation: none; }
+  .scroll-indicator svg { opacity: .8; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
@@ -740,7 +768,8 @@ input[type="range"].scrub { -webkit-appearance: none; appearance: none; width: 1
   .phases li > p { grid-column: 2; }
   .phases .data { text-align: left; }
   .hero--top .hero__main { margin-top: 0; }
-  .part { align-items: flex-end; padding-bottom: 3rem; }
+  .part { align-items: flex-end; padding-bottom: 4.75rem; }
+  .part .scroll-indicator { bottom: .9rem; }
   .part__card { width: 100%; }
   .bento { grid-auto-rows: 14rem; }
   .shot, .shot--tall { grid-column: span 6; }

@@ -1,6 +1,6 @@
 /* ==========================================================================
    LNA SPACE · Interacción
-   Navegación de cristal líquido · progreso orbital · aparición al scroll
+   Navegación de cristal líquido · progreso orbital · flechas y aparición al scroll
    contadores · cristal reactivo · simulador · línea temporal · galería
    perfiles del equipo · formulario
    ========================================================================== */
@@ -161,6 +161,46 @@
   addEventListener("resize", progreso);
   progreso();
   if (vuelta) vuelta.addEventListener("click", function () { scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" }); });
+
+  /* ---------- Indicador de scroll: flechas que llevan al bloque siguiente ---------- */
+  (function () {
+    var flechas = $$(".scroll-indicator"), inicio = $(".scroll-indicator--inicio"), bloques = $$("main > section"), lista = false;
+    if (!flechas.length) return;
+    function bajar(desde) {
+      var alto = innerHeight, margen = $(".nav__bar").getBoundingClientRect().bottom + 24, destino = null;
+      bloques.some(function (b, i) {
+        var y = b.getBoundingClientRect().top, toca = desde ? bloques[i - 1] === desde : y > 40;
+        /* El título del bloque nunca queda debajo del menú */
+        if (toca) destino = y - Math.max(0, margen - parseFloat(getComputedStyle(b).paddingTop));
+        return toca;
+      });
+      /* Si el bloque siguiente queda lejos, baja menos de una pantalla para no saltarse nada */
+      if (destino === null || !desde && destino > alto * 1.15) destino = alto * 0.75;
+      scrollBy({ top: destino, behavior: quieto ? "auto" : "smooth" });
+    }
+    flechas.forEach(function (f) { f.addEventListener("click", function () { bajar(f === inicio ? null : f.closest("main > section")); }); });
+
+    /* Las intermedias solo se animan mientras se ven */
+    var ojo = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("is-on", e.isIntersecting); }); });
+    flechas.forEach(function (f) { if (f !== inicio) ojo.observe(f); });
+    if (!inicio) return;
+
+    /* La inicial se apaga al bajar 90 px y vuelve al regresar arriba */
+    function apagar() { inicio.classList.toggle("is-on", lista && scrollY < 90 && document.documentElement.scrollHeight - innerHeight > 200); }
+    function velo() {
+      if (scrollY >= 90) return;
+      var f = inicio.getBoundingClientRect();
+      inicio.classList.toggle("scroll-indicator--velo", $$("h1, h2, h3, p, a, button, img, input, label, .glass", $("main")).some(function (el) {
+        var r = el.getBoundingClientRect();
+        return r.width && r.bottom > f.top - 6 && r.top < f.bottom && r.right > f.left - 6 && r.left < f.right + 6;
+      }));
+    }
+    addEventListener("scroll", apagar, { passive: true });
+    addEventListener("resize", function () { velo(); apagar(); });
+    addEventListener("load", velo);
+    alCambiarIdioma(function () { requestAnimationFrame(velo); });
+    setTimeout(function () { lista = true; velo(); apagar(); }, 900);
+  })();
 
   /* ---------- Aparición al hacer scroll y contadores ---------- */
   function contar(el) {

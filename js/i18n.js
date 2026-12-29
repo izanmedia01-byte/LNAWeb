@@ -432,6 +432,18 @@
       ja: "LNA Space、ホームへ",
       zh: "LNA Space，返回首页"
     },
+    "nav.down": {
+      es: "Seguir bajando",
+      en: "Scroll down",
+      va: "Continuar baixant",
+      fr: "Continuer vers le bas",
+      nl: "Verder naar beneden",
+      de: "Weiter nach unten",
+      it: "Continua a scorrere",
+      pt: "Continuar a descer",
+      ja: "下へスクロール",
+      zh: "向下滚动"
+    },
     "nav.top": {
       es: "Volver arriba",
       en: "Back to top",
