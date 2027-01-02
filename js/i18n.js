@@ -2119,16 +2119,16 @@
       zh: "统筹协调"
     },
     "team.2": {
-      es: "Diseño 3D y relaciones públicas",
-      en: "3D design and public relations",
-      va: "Disseny 3D i relacions públiques",
-      fr: "Conception 3D et relations publiques",
-      nl: "3D-ontwerp en public relations",
-      de: "3D-Design und Öffentlichkeitsarbeit",
-      it: "Design 3D e pubbliche relazioni",
-      pt: "Design 3D e relações públicas",
-      ja: "3Dデザイン・広報",
-      zh: "3D 设计与公共关系"
+      es: "Relaciones públicas y administración",
+      en: "Public relations and administration",
+      va: "Relacions públiques i administració",
+      fr: "Relations publiques et administration",
+      nl: "Public relations en administratie",
+      de: "Öffentlichkeitsarbeit und Verwaltung",
+      it: "Pubbliche relazioni e amministrazione",
+      pt: "Relações públicas e administração",
+      ja: "広報・運営管理",
+      zh: "公共关系与行政"
     },
     "team.3": {
       es: "Electrónica y Arduino",
@@ -2143,16 +2143,16 @@
       zh: "电子与 Arduino"
     },
     "team.4": {
-      es: "Diseño estructural y administración",
-      en: "Structural design and administration",
-      va: "Disseny estructural i administració",
-      fr: "Conception structurelle et administration",
-      nl: "Constructief ontwerp en administratie",
-      de: "Strukturdesign und Verwaltung",
-      it: "Progettazione strutturale e amministrazione",
-      pt: "Design estrutural e administração",
-      ja: "構造設計・運営管理",
-      zh: "结构设计与行政"
+      es: "Relaciones públicas y administración",
+      en: "Public relations and administration",
+      va: "Relacions públiques i administració",
+      fr: "Relations publiques et administration",
+      nl: "Public relations en administratie",
+      de: "Öffentlichkeitsarbeit und Verwaltung",
+      it: "Pubbliche relazioni e amministrazione",
+      pt: "Relações públicas e administração",
+      ja: "広報・運営管理",
+      zh: "公共关系与行政"
     },
     "team.5": {
       es: "Marketing y diseño audiovisual",
