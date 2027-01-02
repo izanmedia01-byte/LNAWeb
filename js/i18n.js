@@ -2107,16 +2107,16 @@
       zh: "团队"
     },
     "team.1": {
-      es: "Coordinación y dirección",
-      en: "Coordination and direction",
-      va: "Coordinació i direcció",
-      fr: "Coordination et direction",
-      nl: "Coördinatie en leiding",
-      de: "Koordination und Leitung",
-      it: "Coordinamento e direzione",
-      pt: "Coordenação e direção",
-      ja: "統括・ディレクション",
-      zh: "统筹与管理"
+      es: "Coordinación",
+      en: "Coordination",
+      va: "Coordinació",
+      fr: "Coordination",
+      nl: "Coördinatie",
+      de: "Koordination",
+      it: "Coordinamento",
+      pt: "Coordenação",
+      ja: "コーディネート",
+      zh: "统筹协调"
     },
     "team.2": {
       es: "Diseño 3D y relaciones públicas",
