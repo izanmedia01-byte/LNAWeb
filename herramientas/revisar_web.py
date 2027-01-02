@@ -36,7 +36,8 @@ titulos, mapa = {}, (RAIZ / "sitemap.xml").read_text("utf-8")
 direcciones = re.findall(r"<loc>(.*?)</loc>", mapa)
 for p in paginas:
     rel, t = p.relative_to(RAIZ).as_posix(), p.read_text("utf-8")
-    url, ids = WEB + ("" if rel == "index.html" else rel), set(re.findall(r'\bid="([^"]+)"', t))
+    # nuestro-equipo se anuncia sin ".html": GitHub Pages abre las dos direcciones
+    url, ids = WEB + {"index.html": "", "nuestro-equipo.html": "nuestro-equipo"}.get(rel, rel), set(re.findall(r'\bid="([^"]+)"', t))
     limpio = re.sub(r"<!--.*?-->", "", t, flags=re.S)
     if "{{" in limpio:
         fallo(rel, "quedan huecos {{…}} de la plantilla")
@@ -80,7 +81,7 @@ for p in paginas:
             if ancla not in otros:
                 fallo(rel, f"no existe el ancla {ruta}")
 for d in direcciones:
-    if not (RAIZ / (d[len(WEB):] or "index.html")).exists():
+    if not any((RAIZ / (d[len(WEB):] + fin)).is_file() for fin in ("", ".html", "index.html")):
         fallo("sitemap.xml", f"{d} no existe")
 
 try:

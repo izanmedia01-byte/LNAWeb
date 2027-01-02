@@ -106,6 +106,30 @@
       ja: "LNA Spaceのメンバー：Izan Trigueros、Nicole Valero、Daniel Bou、Bianca Císcar、Javier Sales。Argosを宇宙へ届けることを目指す5人の生徒です。",
       zh: "认识 LNA Space 团队：Izan Trigueros、Nicole Valero、Daniel Bou、Bianca Císcar 和 Javier Sales，五名立志把 Argos 送上太空的学生。"
     },
+    "meta.equipo.title": {
+      es: "Nuestro equipo: los estudiantes de Argos · LNA Space",
+      en: "Our team: the students behind Argos · LNA Space",
+      va: "El nostre equip: els estudiants d'Argos · LNA Space",
+      fr: "Notre équipe : les élèves d'Argos · LNA Space",
+      nl: "Ons team: de scholieren achter Argos · LNA Space",
+      de: "Unser Team: die Jugendlichen hinter Argos · LNA Space",
+      it: "La nostra squadra: gli studenti di Argos · LNA Space",
+      pt: "A nossa equipa: os estudantes do Argos · LNA Space",
+      ja: "私たちのチーム：Argosをつくる生徒たち · LNA Space",
+      zh: "我们的团队：Argos 背后的学生 · LNA Space"
+    },
+    "meta.equipo.desc": {
+      es: "Las cinco personas que hacen LNA Space: a qué se dedica cada una en el proyecto Argos, sus estudios, reconocimientos e intereses.",
+      en: "The five people behind LNA Space: what each one does in the Argos project, their studies, awards and interests.",
+      va: "Les cinc persones que fan LNA Space: a què es dedica cadascuna en el projecte Argos, els seus estudis, reconeixements i interessos.",
+      fr: "Les cinq personnes qui font LNA Space : le rôle de chacune dans le projet Argos, leurs études, leurs distinctions et leurs centres d'intérêt.",
+      nl: "De vijf mensen achter LNA Space: wat ieder doet in het Argos-project, hun opleiding, onderscheidingen en interesses.",
+      de: "Die fünf Menschen hinter LNA Space: ihre Aufgaben im Projekt Argos, ihre Ausbildung, Auszeichnungen und Interessen.",
+      it: "Le cinque persone dietro LNA Space: il ruolo di ognuna nel progetto Argos, gli studi, i riconoscimenti e gli interessi.",
+      pt: "As cinco pessoas que fazem a LNA Space: o papel de cada uma no projeto Argos, os seus estudos, distinções e interesses.",
+      ja: "LNA Spaceをつくる5人：Argos計画での担当、学業、受賞歴、関心をご紹介します。",
+      zh: "LNA Space 的五位成员：各自在 Argos 项目中的分工、学业、荣誉与兴趣。"
+    },
     "meta.galeria.title": {
       es: "Novedades y galería del Proyecto Argos · LNA Space",
       en: "News and gallery of Project Argos · LNA Space",
